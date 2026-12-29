@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PairBook - Followers</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.follow-box {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #e4e6eb;
+  margin-bottom: 12px;
+}
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.tabs button.active {
+  color: #1877f2;
+  border-bottom: 3px solid #1877f2;
+}
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+.user-left { display: flex; align-items: center; gap: 10px; }
+.user-left img { width: 48px; height: 48px; border-radius: 50%; }
+.user-left small { color: #65676b; display: block; }
+.user-row button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1877f2;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.user-row button.following {
+  background: #e4e6eb;
+  color: #000;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
+  <div class="header-actions">
+    <button onclick="window.location.href='index.html'">Back to For You</button>
+  </div>
+</header>
+
+<div class="follow-box">
+  <h2>My Connections</h2>
+
+  <div class="tabs">
+    <button id="tabFollowers" class="active" onclick="showTab('followers')">Followers (1.2K)</button>
+    <button id="tabFollowing" onclick="showTab('following')">Following (340)</button>
+  </div>
+
+  <!-- FOLLOWERS LIST -->
+  <div id="followersList">
+    <div class="user-row">
+      <div class="user-left">
+        <img src="https://via.placeholder.com/48" alt="User">
+        <div><strong>Ali Raza</strong><small>Karachi • 2 mutual</small></div>
+      </div>
+      <button onclick="toggleFollow(this)">+ Follow Back</button>
+    </div>
+    <div class="user-row">
+      <div class="user-left">
+        <img src="https://via.placeholder.com/48" alt="User">
+        <div><strong>Maryam Khan</strong><small>Dubai • 5 mutual</small></div>
+      </div>
+      <button onclick="toggleFollow(this)">+ Follow Back</button>
+    </div>
+    <div class="user-row">
+      <div class="user-left">
+        <img src="https://via.placeholder.com/48" alt="User">
+        <div><strong>Usman Ali</strong><small>London • 1 mutual</small></div>
+      </div>
+      <button onclick="toggleFollow(this)">+ Follow Back</button>
+    </div>
+  </div>
+
+  <!-- FOLLOWING LIST - HIDDEN BY DEFAULT -->
+  <div id="followingList" style="display:none;">
+    <div class="user-row">
+      <div class="user-left">
+        <img src="https://via.placeholder.com/48" alt="User">
+        <div><strong>Sarah Ahmed</strong><small>London • Following</small></div>
+      </div>
+      <button class="following" onclick="toggleFollow(this)">Following ✓</button>
+    </div>
+    <div class="user-row">
+      <div class="user-left">
+        <img src="https://via.placeholder.com/48" alt="User">
+        <div><strong>Fatima Noor</strong><small>Dubai • Following</small></div>
+      </div>
+      <button class="following" onclick="toggleFollow(this)">Following ✓</button>
+    </div>
+    <div class="user-row">
+      <div class="user-left">
+        <img src="https://via.placeholder.com/48" alt="User">
+        <div><strong>Ahmed Khan</strong><small>Karachi • Following</small></div>
+      </div>
+      <button class="following" onclick="toggleFollow(this)">Following ✓</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div>PairBook © 2026 • 100% Free</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function showTab(tab) {
+  document.getElementById("tabFollowers").classList.remove("active");
+  document.getElementById("tabFollowing").classList.remove("active");
+  if (tab === "followers") {
+    document.getElementById("tabFollowers").classList.add("active");
+    document.getElementById("followersList").style.display = "block";
+    document.getElementById("followingList").style.display = "none";
+  } else {
+    document.getElementById("tabFollowing").classList.add("active");
+    document.getElementById("followersList").style.display = "none";
+    document.getElementById("followingList").style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>

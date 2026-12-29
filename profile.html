@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PairBook - Profile</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.profile-head {
+  background: #fff;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.cover {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: -60px;
+  border: 4px solid #fff;
+}
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 14px 0;
+}
+.stats strong { display: block; font-size: 18px; }
+.stats span { color: #65676b; font-size: 13px; }
+.profile-actions button {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 4px;
+}
+.btn-follow { background: #1877f2; color: #fff; }
+.btn-msg { background: #e4e6eb; }
+.info-box {
+  background: #fff;
+  max-width: 700px;
+  margin: 12px auto;
+  padding: 16px;
+  border-radius: 10px;
+}
+.info-box p { margin: 8px 0; color: #333; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
+  <div class="header-actions">
+    <button onclick="window.location.href='index.html'">Back to For You</button>
+  </div>
+</header>
+
+<div class="profile-head">
+  <img src="https://via.placeholder.com/700x160" class="cover" alt="Cover">
+  <img src="https://via.placeholder.com/120" class="profile-pic" alt="Profile">
+  <h2>Sarah Ahmed</h2>
+  <p style="color:#65676b;">24 • London • Graduate</p>
+
+  <div class="stats">
+    <div><strong>1.2K</strong><span>Followers</span></div>
+    <div><strong>340</strong><span>Following</span></div>
+    <div><strong>128</strong><span>Likes</span></div>
+  </div>
+
+  <div class="profile-actions">
+    <button class="btn-follow" onclick="toggleFollow(this)">+ Follow</button>
+    <button class="btn-msg">Message</button>
+  </div>
+</div>
+
+<div class="info-box">
+  <h3>About</h3>
+  <p><strong>Age:</strong> 24</p>
+  <p><strong>City:</strong> London</p>
+  <p><strong>Country:</strong> United Kingdom</p>
+  <p><strong>Education:</strong> Graduate</p>
+  <p><strong>Looking for:</strong> Kind and educated partner</p>
+</div>
+
+<div class="info-box">
+  <h3>Timeline</h3>
+  <p>• Post 1 - For Self - 2 hours ago - 128 Likes</p>
+  <p>• Post 2 - For Self - 2 days ago - 96 Likes</p>
+</div>
+
+<footer class="footer">
+  <div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

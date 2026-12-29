@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PairBook - My Activity</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.activity-box {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #e4e6eb;
+  margin-bottom: 12px;
+}
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+.tabs button.active {
+  color: #1877f2;
+  border-bottom: 3px solid #1877f2;
+}
+.activity-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f2f5;
+  align-items: center;
+}
+.activity-card img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.activity-card small { color: #65676b; display: block; margin-top: 2px; }
+.activity-card button {
+  margin-left: auto;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #f0f2f5;
+  font-weight: 700;
+  cursor: pointer;
+}
+.note {
+  background: #fff4d6;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #6a4d00;
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
+  <div class="header-actions">
+    <button onclick="window.location.href='index.html'">Back to For You</button>
+  </div>
+</header>
+
+<div class="activity-box">
+  <h2>My Activity</h2>
+  <p style="color:#65676b; font-size:14px; margin:4px 0 12px 0;">See what you liked and what you disliked</p>
+
+  <div class="tabs">
+    <button id="tabLiked" class="active" onclick="showActivity('liked')">❤️ Liked</button>
+    <button id="tabDisliked" onclick="showActivity('disliked')">👎 Disliked</button>
+  </div>
+
+  <!-- LIKED LIST -->
+  <div id="likedList">
+    <div class="activity-card">
+      <img src="https://via.placeholder.com/64" alt="Profile">
+      <div><strong>Sarah Ahmed</strong><small>24 • London • Liked 2 hours ago</small></div>
+      <button onclick="window.location.href='profile.html'">View</button>
+    </div>
+    <div class="activity-card">
+      <img src="https://via.placeholder.com/64" alt="Profile">
+      <div><strong>Fatima Noor</strong><small>27 • Dubai • Liked 1 day ago</small></div>
+      <button onclick="window.location.href='profile.html'">View</button>
+    </div>
+  </div>
+
+  <!-- DISLIKED LIST -->
+  <div id="dislikedList" style="display:none;">
+    <div class="note">Disliked profiles will not appear in your For You again.</div>
+    <div class="activity-card">
+      <img src="https://via.placeholder.com/64" alt="Profile">
+      <div><strong>John Doe</strong><small>30 • New York • Disliked 3 hours ago</small></div>
+      <button onclick="undoDislike(this)">Undo</button>
+    </div>
+    <div class="activity-card">
+      <img src="https://via.placeholder.com/64" alt="Profile">
+      <div><strong>Ali Test</strong><small>28 • Lahore • Disliked 1 day ago</small></div>
+      <button onclick="undoDislike(this)">Undo</button>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div>PairBook © 2026 • 100% Free</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function showActivity(type) {
+  document.getElementById("tabLiked").classList.remove("active");
+  document.getElementById("tabDisliked").classList.remove("active");
+  if (type === "liked") {
+    document.getElementById("tabLiked").classList.add("active");
+    document.getElementById("likedList").style.display = "block";
+    document.getElementById("dislikedList").style.display = "none";
+  } else {
+    document.getElementById("tabDisliked").classList.add("active");
+    document.getElementById("likedList").style.display = "none";
+    document.getElementById("dislikedList").style.display = "block";
+  }
+}
+function undoDislike(btn) {
+  const card = btn.closest(".activity-card");
+  card.style.opacity = "0.4";
+  btn.textContent = "Undone";
+}
+</script>
+
+</body>
+</html>

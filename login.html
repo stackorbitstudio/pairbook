@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PairBook - Login</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.login-wrap {
+  max-width: 400px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.login-wrap .logo {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+.login-wrap p { color: #65676b; font-size: 14px; margin-bottom: 18px; }
+.login-wrap input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1877f2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.signup-btn {
+  width: 100%;
+  padding: 12px;
+  background: #42b72a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.divider { margin: 16px 0; color: #999; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="logo">PairBook</div>
+  <p>Connect hearts around the world. 100% Free.</p>
+
+  <input type="text" placeholder="Email or Phone Number">
+  <input type="password" placeholder="Password">
+
+  <button class="login-btn" onclick="window.location.href='index.html'">Log In</button>
+
+  <div class="divider">OR</div>
+
+  <input type="text" id="signupName" placeholder="Full Name" style="display:none;">
+  <input type="text" id="signupEmail" placeholder="Email" style="display:none;">
+
+  <button class="signup-btn" onclick="showSignup()">Create New Account</button>
+  <button class="login-btn" id="createBtn" style="display:none; background:#42b72a;" onclick="window.location.href='index.html'">Sign Up</button>
+
+  <p style="margin-top:14px; font-size:12px;">By continuing, you agree to Privacy Policy and Terms.</p>
+</div>
+
+<footer class="footer">
+  <div>English • Urdu • Arabic • Hindi • Bengali • +</div>
+  <div>PairBook © 2026 • 100% Free</div>
+</footer>
+
+<script>
+function showSignup() {
+  document.getElementById("signupName").style.display = "block";
+  document.getElementById("signupEmail").style.display = "block";
+  document.getElementById("createBtn").style.display = "block";
+}
+</script>
+
+</body>
+</html>

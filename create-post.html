@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PairBook - Create Post</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.create-box {
+  background: #fff;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.create-box h2 { margin-bottom: 16px; }
+.create-box label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0 6px 0;
+}
+.create-box input,
+.create-box select,
+.create-box textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+.create-box textarea { height: 90px; resize: none; }
+.type-box {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+.type-box button {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e4e6eb;
+  background: #f0f2f5;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.type-box button.active {
+  border-color: #1877f2;
+  background: #e7f3ff;
+  color: #1877f2;
+}
+.post-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  background: #1877f2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  color: #1877f2;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
+  <div class="header-actions">
+    <button onclick="window.location.href='index.html'">Back to For You</button>
+  </div>
+</header>
+
+<div class="create-box">
+  <h2>Create Post</h2>
+  <p style="color:#65676b; font-size:14px;">Who is this post for?</p>
+
+  <div class="type-box">
+    <button id="selfBtn" class="active" onclick="selectType('self')">For Self</button>
+    <button id="relativeBtn" onclick="selectType('relative')">For Relative</button>
+  </div>
+
+  <!-- RELATIVE FIELDS - HIDDEN BY DEFAULT -->
+  <div id="relativeFields" style="display:none; background:#fffbe6; padding:12px; border-radius:8px;">
+    <label>Relation</label>
+    <select id="relation">
+      <option>Sister</option>
+      <option>Brother</option>
+      <option>Daughter</option>
+      <option>Son</option>
+      <option>Friend</option>
+      <option>Cousin</option>
+    </select>
+    <label>Relative Name</label>
+    <input type="text" id="relativeName" placeholder="Enter relative name">
+  </div>
+
+  <label>Full Name</label>
+  <input type="text" placeholder="Enter name">
+
+  <label>Age</label>
+  <input type="number" placeholder="Enter age">
+
+  <label>City</label>
+  <input type="text" placeholder="Enter city">
+
+  <label>Country</label>
+  <input type="text" placeholder="Enter country">
+
+  <label>Education</label>
+  <input type="text" placeholder="Enter education">
+
+  <label>About</label>
+  <textarea placeholder="Write something about yourself or your relative..."></textarea>
+
+  <label>Photo</label>
+  <input type="file" accept="image/*">
+
+  <button class="post-btn" onclick="publishPost()">Publish Post</button>
+  <a href="index.html" class="back-link">Cancel</a>
+</div>
+
+<script>
+let postType = "self";
+function selectType(type) {
+  postType = type;
+  document.getElementById("selfBtn").classList.remove("active");
+  document.getElementById("relativeBtn").classList.remove("active");
+  if (type === "self") {
+    document.getElementById("selfBtn").classList.add("active");
+    document.getElementById("relativeFields").style.display = "none";
+  } else {
+    document.getElementById("relativeBtn").classList.add("active");
+    document.getElementById("relativeFields").style.display = "block";
+  }
+}
+function publishPost() {
+  alert("Post published for: " + postType);
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

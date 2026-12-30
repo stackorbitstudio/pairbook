@@ -12,9 +12,9 @@
 <div class="search">
 <input type="text" placeholder="Search PairBook">
 </div>
-<div class="header-actions">
+<div class="header-actions" id="headerActions">
 <button onclick="goToCreate()">+ Create Post</button>
-<button onclick="goToLogin()">Login</button>
+<button id="authBtn" onclick="goToLogin()">Login</button>
 </div>
 </header>
 <div class="main">
@@ -75,6 +75,26 @@ async function loadRealPosts() {
   }
 }
 loadRealPosts();
+  <script>
+async function updateHeader() {
+  const sb = window.pbSupabase;
+  if (!sb) return;
+  const { data } = await sb.auth.getSession();
+  const btn = document.getElementById("authBtn");
+  if (!btn) return;
+  if (data && data.session) {
+    btn.textContent = "Logout";
+    btn.onclick = async function() {
+      await sb.auth.signOut();
+      window.location.reload();
+    };
+  } else {
+    btn.textContent = "Login";
+    btn.onclick = function() { window.location.href = "login.html"; };
+  }
+}
+updateHeader();
+</script>
 </script>
 </body>
 </html>

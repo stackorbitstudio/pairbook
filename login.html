@@ -6,91 +6,73 @@
 <title>PairBook - Login</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-.login-wrap {
-  max-width: 400px;
-  margin: 50px auto;
-  background: #fff;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  text-align: center;
-}
-.login-wrap .logo {
-  font-size: 36px;
-  margin-bottom: 6px;
-}
+.login-wrap { max-width: 400px; margin: 50px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+.login-wrap .logo { font-size: 36px; margin-bottom: 6px; }
 .login-wrap p { color: #65676b; font-size: 14px; margin-bottom: 18px; }
-.login-wrap input {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 15px;
-  outline: none;
-}
-.login-btn {
-  width: 100%;
-  padding: 12px;
-  background: #1877f2;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 10px;
-}
-.signup-btn {
-  width: 100%;
-  padding: 12px;
-  background: #42b72a;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 12px;
-}
+.login-wrap input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; outline: none; }
+.login-btn { width: 100%; padding: 12px; background: #1877f2; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 10px; }
+.signup-btn { width: 100%; padding: 12px; background: #42b72a; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 12px; }
 .divider { margin: 16px 0; color: #999; font-size: 13px; }
+.msg { font-size: 14px; margin-top: 12px; min-height: 20px; }
 </style>
 </head>
 <body>
-
 <div class="login-wrap">
-  <div class="logo">PairBook</div>
-  <p>Connect hearts around the world. 100% Free.</p>
-
-  <input type="text" placeholder="Email or Phone Number">
-  <input type="password" placeholder="Password">
-
-  <button class="login-btn" onclick="window.location.href='index.html'">Log In</button>
-
-  <div class="divider">OR</div>
-
-  <input type="text" id="signupName" placeholder="Full Name" style="display:none;">
-  <input type="text" id="signupEmail" placeholder="Email" style="display:none;">
-
-  <button class="signup-btn" onclick="showSignup()">Create New Account</button>
-  <button class="login-btn" id="createBtn" style="display:none; background:#42b72a;" onclick="window.location.href='index.html'">Sign Up</button>
-
-  <p style="margin-top:14px; font-size:12px;">By continuing, you agree to Privacy Policy and Terms.</p>
+<div class="logo">PairBook</div>
+<p>Connect hearts around the world. 100% Free.</p>
+<p id="msg" class="msg"></p>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPassword" placeholder="Password">
+<button class="login-btn" onclick="doLogin()">Log In</button>
+<div class="divider">OR</div>
+<input type="text" id="signupName" placeholder="Full Name" style="display:none;">
+<input type="email" id="signupEmail" placeholder="Email for Signup" style="display:none;">
+<input type="password" id="signupPassword" placeholder="Password for Signup" style="display:none;">
+<button class="signup-btn" onclick="showSignup()">Create New Account</button>
+<button class="login-btn" id="createBtn" style="display:none; background:#42b72a;" onclick="doSignup()">Sign Up</button>
+<p style="margin-top:14px; font-size:12px;">By continuing, you agree to Privacy Policy and Terms.</p>
 </div>
-
 <footer class="footer">
-  <div>English • Urdu • Arabic • Hindi • Bengali • +</div>
-  <div>PairBook © 2026 • 100% Free</div>
+<div>English • Urdu • Arabic • Hindi • Bengali • +</div>
+<div>PairBook © 2026 • 100% Free</div>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
 <script>
+function showMsg(text, isError) {
+  const el = document.getElementById("msg");
+  el.textContent = text;
+  el.style.color = isError ? "red" : "green";
+}
 function showSignup() {
   document.getElementById("signupName").style.display = "block";
   document.getElementById("signupEmail").style.display = "block";
+  document.getElementById("signupPassword").style.display = "block";
   document.getElementById("createBtn").style.display = "block";
 }
+async function doSignup() {
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  if (!email || !password) { showMsg("Enter email and password", true); return; }
+  if (password.length < 6) { showMsg("Password must be at least 6 characters", true); return; }
+  showMsg("Creating account...", false);
+  const sb = window.pbSupabase;
+  const { data, error } = await sb.auth.signUp({ email: email, password: password, options: { data: { full_name: name } } });
+  if (error) { showMsg(error.message, true); return; }
+  showMsg("Account created. You can now log in.", false);
+}
+async function doLogin() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  if (!email || !password) { showMsg("Enter email and password", true); return; }
+  showMsg("Logging in...", false);
+  const sb = window.pbSupabase;
+  const { data, error } = await sb.auth.signInWithPassword({ email: email, password: password });
+  if (error) { showMsg(error.message, true); return; }
+  showMsg("Login successful. Redirecting...", false);
+  setTimeout(function() { window.location.href = "index.html"; }, 800);
+}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
 </body>
 </html>

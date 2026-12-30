@@ -74,8 +74,6 @@ async function loadRealPosts() {
     console.log("Feed load skipped");
   }
 }
-loadRealPosts();
-  <script>
 async function updateHeader() {
   const sb = window.pbSupabase;
   if (!sb) return;
@@ -93,8 +91,8 @@ async function updateHeader() {
     btn.onclick = function() { window.location.href = "login.html"; };
   }
 }
+loadRealPosts();
 updateHeader();
-</script>
 </script>
 </body>
 </html>

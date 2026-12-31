@@ -3,31 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PairBook - For You</title>
+<title>Pairbook - For You</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-.top-menu-btn { font-size: 26px; background: none; border: none; cursor: pointer; padding: 6px 10px; }
+:root { --pink: #E91E63; --pink-dark: #C2185B; --pink-light: #FCE4EC; }
+.header { background: var(--pink) !important; position: relative; }
+.header .logo { color: #fff !important; font-size: 28px; font-weight: 800; cursor: pointer; letter-spacing: -0.5px; }
+.header .search input { background: #fff; border: none; }
+.top-menu-btn { font-size: 26px; background: var(--pink-dark); color: #fff; border: none; cursor: pointer; padding: 6px 12px; border-radius: 8px; }
 .top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
 .top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #111; }
-.top-menu button:hover, .top-menu a:hover { background: #f0f2f5; border-radius: 8px; }
-.header { position: relative; }
-.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; z-index: 100; }
-.bottom-bar a { text-decoration: none; font-size: 22px; color: #65676b; text-align: center; flex: 1; }
-.bottom-bar a.active { color: #1877f2; }
-.bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.top-menu button:hover, .top-menu a:hover { background: var(--pink-light); border-radius: 8px; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--pink) !important; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; border-top: none; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 22px; color: rgba(255,255,255,0.8); text-align: center; flex: 1; }
+.bottom-bar a.active { color: #fff; }
+.bottom-bar a span { color: #fff; }
+.bottom-bar .center-btn { background: #fff !important; color: var(--pink) !important; border-radius: 12px; width: 44px; height: 44px; line-height: 44px; font-size: 26px; box-shadow: none; margin-top: 0; font-weight: 800; }
 body { padding-bottom: 70px; }
 .dots-btn { background: none; border: none; font-size: 20px; cursor: pointer; float: right; }
 .dots-menu { display: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 6px; position: absolute; right: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10; }
 .dots-menu button { display: block; width: 100%; padding: 8px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; }
 .post-card { position: relative; }
+.like-btn.active, .follow-btn.active { background: var(--pink) !important; color: #fff !important; border-color: var(--pink) !important; }
 .settings-panel { display: none; background: #fff; max-width: 700px; margin: 12px auto; padding: 16px; border-radius: 10px; }
 .settings-panel select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 6px; }
 </style>
 </head>
 <body>
 <header class="header">
-<div class="logo">PairBook</div>
-<div class="search"><input type="text" placeholder="Search PairBook"></div>
+<div class="logo" onclick="window.location.href='index.html'">Pairbook</div>
+<div class="search"><input type="text" placeholder="Search Pairbook"></div>
 <div class="header-actions">
 <button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
 <div class="top-menu" id="topMenu">
@@ -74,11 +79,12 @@ body { padding-bottom: 70px; }
 </div>
 <div class="bottom-bar">
 <a href="index.html" class="active">🏠<br><span style="font-size:11px;">Home</span></a>
+<a href="followers.html">👥<br><span style="font-size:11px;">Followers</span></a>
 <a href="create-post.html" class="center-btn">+</a>
 <a href="profile.html">👤<br><span style="font-size:11px;">Profile</span></a>
 </div>
 <footer class="footer">
-<div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div>
+<div>Pairbook © 2026 • Privacy • Terms • Help • 100% Free</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
@@ -106,7 +112,7 @@ async function loadRealPosts() {
       const article = document.createElement("article");
       article.className = "post-card";
       article.setAttribute("data-post-id", post.id);
-      let displayName = "PairBook User";
+      let displayName = "Pairbook User";
       if (post.content && post.content.indexOf(" | ") > 0) { displayName = post.content.split(" | ")[0]; }
       let dotsHtml = "";
       if (myUserId && post.user_id === myUserId) {
@@ -134,7 +140,6 @@ async function deletePost(postId) {
   loadRealPosts();
 }
 function editPost(postId, btn) {
-  // Purana text pehle se bhara hua aayega - Khaali nahi
   const card = btn.closest(".post-card");
   const oldText = card ? card.querySelector(".post-text").textContent : "";
   const newText = prompt("Edit your Post:", oldText);

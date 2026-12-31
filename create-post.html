@@ -3,44 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PairBook - Create Post</title>
+<title>Pairbook - Create Post</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-.top-menu-btn { font-size: 26px; background: none; border: none; cursor: pointer; padding: 6px 10px; }
-.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
-.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #111; }
-.top-menu button:hover, .top-menu a:hover { background: #f0f2f5; border-radius: 8px; }
-.header { position: relative; }
+:root { --pink: #FF8FAB; --pink-dark: #FF5C8A; --pink-light: #FFF0F3; }
+body { background: #FFF8F9; color: #2B2B2B; }
+.header { background: var(--pink) !important; position: relative; padding: 10px 12px !important; display: flex; align-items: center; gap: 8px; }
+.header .logo { color: #fff !important; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; font-style: italic; letter-spacing: 0.5px; cursor: pointer; white-space: nowrap; }
+.header .logo span { color: #FFF2CC; font-style: normal; }
+.top-menu-btn { width: 38px; height: 38px; min-width: 38px; font-size: 18px; background: #fff; color: var(--pink-dark); border: none; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+.top-menu { display: none; position: absolute; top: 60px; right: 8px; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; width: 170px; padding: 4px; }
+.top-menu button, .top-menu a { display: block; width: 100%; padding: 10px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; color: #222; white-space: nowrap; }
+.top-menu button:hover, .top-menu a:hover { background: var(--pink-light); border-radius: 8px; }
 .create-box { background: #fff; max-width: 600px; margin: 20px auto; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-.create-box h2 { margin-bottom: 16px; }
+.create-box h2 { color: #3A2A2E; }
 .create-box label { display: block; font-weight: 600; margin: 14px 0 6px 0; }
 .create-box input, .create-box select, .create-box textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 15px; }
 .create-box textarea { height: 90px; resize: none; }
 .type-box { display: flex; gap: 10px; margin: 10px 0; }
 .type-box button { flex: 1; padding: 12px; border: 2px solid #e4e6eb; background: #f0f2f5; border-radius: 8px; cursor: pointer; font-weight: 700; }
-.type-box button.active { border-color: #1877f2; background: #e7f3ff; color: #1877f2; }
-.post-btn { width: 100%; margin-top: 18px; padding: 12px; background: #1877f2; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; }
-.back-link { display: block; text-align: center; margin-top: 12px; color: #1877f2; text-decoration: none; }
+.type-box button.active { border-color: var(--pink-dark); background: var(--pink-light); color: var(--pink-dark); }
+.post-btn { width: 100%; margin-top: 18px; padding: 12px; background: var(--pink-dark); color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; }
+.back-link { display: block; text-align: center; margin-top: 12px; color: var(--pink-dark); text-decoration: none; }
 .msg { font-size: 14px; margin-top: 10px; text-align: center; min-height: 20px; }
-.photo-box { border: 2px dashed #ddd; border-radius: 10px; padding: 14px; text-align: center; margin-top: 14px; }
+.photo-box { border: 2px dashed #F1D6DE; border-radius: 10px; padding: 14px; text-align: center; margin-top: 14px; background: var(--pink-light); }
 .photo-box img { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
-.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; z-index: 100; }
-.bottom-bar a { text-decoration: none; font-size: 22px; color: #65676b; text-align: center; flex: 1; }
-.bottom-bar a.active { color: #1877f2; }
-.bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-body { padding-bottom: 70px; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--pink) !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; border-top: none; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
+.bottom-bar a.active { color: #fff; }
+.bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
+.bottom-bar .center-btn { background: #fff !important; color: var(--pink-dark) !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; box-shadow: none; margin-top: 0; font-weight: 800; }
+body { padding-bottom: 62px; }
 </style>
 </head>
 <body>
 <header class="header">
-<div class="logo" onclick="window.location.href='index.html'">PairBook</div>
-<div class="header-actions">
+<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
+<div style="flex:1;"></div>
 <button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
 <div class="top-menu" id="topMenu">
 <a href="index.html">Home</a>
 <a href="profile.html">My Profile</a>
 <button onclick="doLogout()">Logout</button>
-</div>
 </div>
 </header>
 <div class="create-box">
@@ -51,7 +55,7 @@ body { padding-bottom: 70px; }
 <button id="selfBtn" class="active" onclick="selectType('self')">For Self</button>
 <button id="relativeBtn" onclick="selectType('relative')">For Relative</button>
 </div>
-<div id="relativeFields" style="display:none; background:#fffbe6; padding:12px; border-radius:8px;">
+<div id="relativeFields" style="display:none; background:#FFF8E1; padding:12px; border-radius:8px;">
 <label>Relation</label>
 <select id="relation"><option>Sister</option><option>Brother</option><option>Daughter</option><option>Son</option><option>Friend</option><option>Cousin</option></select>
 <label>Relative Name</label>
@@ -72,7 +76,7 @@ body { padding-bottom: 70px; }
 <div class="photo-box">
 <label style="margin:0;">Add Photo</label>
 <p style="font-size:13px; color:#65676b; margin:6px 0;">Upload a photo for this post (Optional)</p>
-<button type="button" onclick="document.getElementById('postPhoto').click()" style="padding:9px 18px; border:1px solid #ddd; border-radius:8px; background:#f0f2f5; font-weight:700; cursor:pointer;">Choose Photo</button>
+<button type="button" onclick="document.getElementById('postPhoto').click()" style="padding:9px 18px; border:1px solid #ddd; border-radius:8px; background:#fff; font-weight:700; cursor:pointer;">Choose Photo</button>
 <input type="file" id="postPhoto" accept="image/*" style="display:none;" onchange="previewPhoto(this)">
 <img id="photoPreview" alt="Photo Preview">
 <p id="photoName" style="font-size:13px; color:#65676b;"></p>
@@ -81,16 +85,18 @@ body { padding-bottom: 70px; }
 <a href="index.html" class="back-link">Cancel</a>
 </div>
 <div class="bottom-bar">
-<a href="index.html">🏠<br><span style="font-size:11px;">Home</span></a>
+<a href="index.html">🏠<span>Home</span></a>
+<a href="followers.html">👥<span>Followers</span></a>
 <a href="create-post.html" class="center-btn">+</a>
-<a href="profile.html">👤<br><span style="font-size:11px;">Profile</span></a>
+<a href="#">💬<span>Messages</span></a>
+<a href="profile.html">👤<span>Profile</span></a>
 </div>
-<footer class="footer"><div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div></footer>
+<footer class="footer"><div>Pairbook © 2026 • Privacy • Terms • Help • 100% Free</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script>
 let postType = "self";
-let selectedPhotoName = "";
+let selectedFile = null;
 function toggleTopMenu(){ const m=document.getElementById("topMenu"); m.style.display=(m.style.display==="block"?"none":"block"); }
 async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
 function selectType(type) {
@@ -102,11 +108,11 @@ function selectType(type) {
 }
 function previewPhoto(input){
   if(!input.files || !input.files[0]) return;
-  selectedPhotoName = input.files[0].name;
-  document.getElementById("photoName").textContent = "Selected: " + selectedPhotoName;
+  selectedFile = input.files[0];
+  document.getElementById("photoName").textContent = "Selected: " + selectedFile.name;
   const reader = new FileReader();
   reader.onload = function(e){ const img=document.getElementById("photoPreview"); img.src=e.target.result; img.style.display="block"; };
-  reader.readAsDataURL(input.files[0]);
+  reader.readAsDataURL(selectedFile);
 }
 async function publishPost() {
   const msg = document.getElementById("msg");
@@ -117,10 +123,18 @@ async function publishPost() {
   const fullName = document.getElementById("fullName").value.trim();
   const about = document.getElementById("about").value.trim();
   if (!fullName || !about) { msg.textContent = "Enter name and about"; msg.style.color = "red"; return; }
-  msg.textContent = "Publishing..."; msg.style.color = "green";
+  msg.textContent = "Uploading photo and publishing..."; msg.style.color = "green";
+  let photoUrl = "";
+  if (selectedFile) {
+    const fileName = Date.now() + "_" + selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const { error: upErr } = await sb.storage.from("post-images").upload(fileName, selectedFile);
+    if (upErr) { msg.textContent = upErr.message; msg.style.color = "red"; return; }
+    const { data: urlData } = sb.storage.from("post-images").getPublicUrl(fileName);
+    photoUrl = urlData.publicUrl;
+  }
   let content = fullName + " | Age: " + (document.getElementById("age").value || "") + " | " + (document.getElementById("city").value || "") + ", " + (document.getElementById("country").value || "") + " | " + (document.getElementById("education").value || "") + " | " + about + " | Type: " + postType;
   if (postType === "relative") { content += " | Relation: " + document.getElementById("relation").value + " | Relative: " + document.getElementById("relativeName").value; }
-  if (selectedPhotoName) { content += " | Photo: " + selectedPhotoName; }
+  if (photoUrl) { content += " | PhotoURL: " + photoUrl; }
   const { error } = await sb.from("posts").insert({ user_id: userData.user.id, content: content, is_deleted: false });
   if (error) { msg.textContent = error.message; msg.style.color = "red"; return; }
   msg.textContent = "Post published successfully!";

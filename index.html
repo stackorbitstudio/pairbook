@@ -6,6 +6,11 @@
 <title>PairBook - For You</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+.top-menu-btn { font-size: 26px; background: none; border: none; cursor: pointer; padding: 6px 10px; }
+.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
+.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #111; }
+.top-menu button:hover, .top-menu a:hover { background: #f0f2f5; border-radius: 8px; }
+.header { position: relative; }
 .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; z-index: 100; }
 .bottom-bar a { text-decoration: none; font-size: 22px; color: #65676b; text-align: center; flex: 1; }
 .bottom-bar a.active { color: #1877f2; }
@@ -15,15 +20,22 @@ body { padding-bottom: 70px; }
 .dots-menu { display: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 6px; position: absolute; right: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10; }
 .dots-menu button { display: block; width: 100%; padding: 8px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; }
 .post-card { position: relative; }
+.settings-panel { display: none; background: #fff; max-width: 700px; margin: 12px auto; padding: 16px; border-radius: 10px; }
+.settings-panel select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 6px; }
 </style>
 </head>
 <body>
 <header class="header">
 <div class="logo">PairBook</div>
 <div class="search"><input type="text" placeholder="Search PairBook"></div>
-<div class="header-actions" id="headerActions">
-<button onclick="goToCreate()">+ Create Post</button>
+<div class="header-actions">
+<button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
+<div class="top-menu" id="topMenu">
+<a href="create-post.html">+ Create Post</a>
+<a href="profile.html">My Profile</a>
+<button onclick="toggleSettingsPanel()">Settings</button>
 <button id="authBtn" onclick="goToLogin()">Login</button>
+</div>
 </div>
 </header>
 <div class="main">
@@ -34,11 +46,23 @@ body { padding-bottom: 70px; }
 <a href="followers.html">Following</a>
 <a href="activity.html">My Activity</a>
 <a href="create-post.html">Create Post</a>
-<a href="#">Settings</a>
 </aside>
 <main class="feed">
 <h2>For You</h2>
 <p class="subtitle">Discover profiles liked by people you follow</p>
+<div class="settings-panel" id="settingsPanel">
+<h3>Settings</h3>
+<label>Language</label>
+<select id="langSelect" onchange="saveLanguage(this.value)">
+<option value="en">English</option>
+<option value="ur">Urdu</option>
+<option value="ar">Arabic</option>
+<option value="hi">Hindi</option>
+<option value="bn">Bengali</option>
+</select>
+<p style="margin-top:12px;"><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Help</a></p>
+<button onclick="doLogout()" style="width:100%; padding:10px; background:#ffebe8; color:#d00; border:none; border-radius:8px; font-weight:700; cursor:pointer; margin-top:8px;">Logout</button>
+</div>
 <div id="feed-list">
 <div id="empty-state"><p>No posts yet.</p><p>Be the first to create a real post.</p><button onclick="goToCreate()">+ Create Post</button></div>
 </div>
@@ -54,7 +78,6 @@ body { padding-bottom: 70px; }
 <a href="profile.html">👤<br><span style="font-size:11px;">Profile</span></a>
 </div>
 <footer class="footer">
-<div><span>English</span> • <span>Urdu</span> • <span>Arabic</span> • <span>Hindi</span> • <span>Bengali</span> • <span>+</span></div>
 <div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -62,6 +85,10 @@ body { padding-bottom: 70px; }
 <script src="js/main.js"></script>
 <script>
 let myUserId = null;
+function toggleTopMenu(){ const m=document.getElementById("topMenu"); m.style.display=(m.style.display==="block"?"none":"block"); }
+function toggleSettingsPanel(){ document.getElementById("topMenu").style.display="none"; const p=document.getElementById("settingsPanel"); p.style.display=(p.style.display==="block"?"none":"block"); }
+function saveLanguage(v){ localStorage.setItem("pb_lang", v); alert("Language Saved: " + v); }
+async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
 async function loadRealPosts() {
   const feed = document.getElementById("feed-list");
   const sb = window.pbSupabase;
@@ -83,13 +110,13 @@ async function loadRealPosts() {
       if (post.content && post.content.indexOf(" | ") > 0) { displayName = post.content.split(" | ")[0]; }
       let dotsHtml = "";
       if (myUserId && post.user_id === myUserId) {
-        dotsHtml = '<button class="dots-btn" onclick="toggleDots(this)">⋯</button><div class="dots-menu"><button onclick="editPost(\'' + post.id + '\')">✏️ Edit Post</button><button onclick="deletePost(\'' + post.id + '\')">🗑️ Delete Post</button></div>';
+        dotsHtml = '<button class="dots-btn" onclick="toggleDots(this)">⋯</button><div class="dots-menu"><button onclick="editPost(\'' + post.id + '\', this)">Edit Post</button><button onclick="deletePost(\'' + post.id + '\')">Delete Post</button></div>';
       }
       const isLiked = localStorage.getItem("like_" + post.id) === "1";
       const likeClass = isLiked ? "like-btn active" : "like-btn";
       const likeCount = likeCounts[post.id] || (isLiked ? 1 : 0);
       const isFollowed = localStorage.getItem("follow_" + post.user_id) === "1";
-      const followText = isFollowed ? "Following ✓" : "+ Follow";
+      const followText = isFollowed ? "Following" : "+ Follow";
       article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="' + likeClass + '" onclick="toggleLike(this)">Like <span>' + likeCount + '</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">' + followText + '</button><button onclick="goToProfile()">View Profile</button></div>';
       feed.appendChild(article);
     });
@@ -106,11 +133,19 @@ async function deletePost(postId) {
   alert("Post Deleted");
   loadRealPosts();
 }
-function editPost(postId) {
-  const newText = prompt("Edit your Post:");
-  if (!newText) return;
+function editPost(postId, btn) {
+  // Purana text pehle se bhara hua aayega - Khaali nahi
+  const card = btn.closest(".post-card");
+  const oldText = card ? card.querySelector(".post-text").textContent : "";
+  const newText = prompt("Edit your Post:", oldText);
+  if (newText === null) return;
+  if (!newText.trim()) { alert("Post cannot be empty"); return; }
   const sb = window.pbSupabase;
-  sb.from("posts").update({ content: newText }).eq("id", postId).then(function(){ alert("Post Updated!"); loadRealPosts(); });
+  sb.from("posts").update({ content: newText }).eq("id", postId).then(function(res){
+    if (res.error) { alert(res.error.message); return; }
+    alert("Post Updated!");
+    loadRealPosts();
+  });
 }
 async function updateHeader() {
   const sb = window.pbSupabase;
@@ -120,6 +155,8 @@ async function updateHeader() {
   if (!btn) return;
   if (data && data.session) { btn.textContent = "Logout"; btn.onclick = async function() { await sb.auth.signOut(); window.location.reload(); }; }
   else { btn.textContent = "Login"; btn.onclick = function() { window.location.href = "login.html"; }; }
+  const lang = localStorage.getItem("pb_lang") || "en";
+  const sel = document.getElementById("langSelect"); if (sel) sel.value = lang;
 }
 loadRealPosts();
 updateHeader();

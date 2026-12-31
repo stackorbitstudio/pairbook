@@ -6,6 +6,11 @@
 <title>PairBook - Create Post</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+.top-menu-btn { font-size: 26px; background: none; border: none; cursor: pointer; padding: 6px 10px; }
+.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
+.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #111; }
+.top-menu button:hover, .top-menu a:hover { background: #f0f2f5; border-radius: 8px; }
+.header { position: relative; }
 .create-box { background: #fff; max-width: 600px; margin: 20px auto; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 .create-box h2 { margin-bottom: 16px; }
 .create-box label { display: block; font-weight: 600; margin: 14px 0 6px 0; }
@@ -17,12 +22,26 @@
 .post-btn { width: 100%; margin-top: 18px; padding: 12px; background: #1877f2; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; }
 .back-link { display: block; text-align: center; margin-top: 12px; color: #1877f2; text-decoration: none; }
 .msg { font-size: 14px; margin-top: 10px; text-align: center; min-height: 20px; }
+.photo-box { border: 2px dashed #ddd; border-radius: 10px; padding: 14px; text-align: center; margin-top: 14px; }
+.photo-box img { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 22px; color: #65676b; text-align: center; flex: 1; }
+.bottom-bar a.active { color: #1877f2; }
+.bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+body { padding-bottom: 70px; }
 </style>
 </head>
 <body>
 <header class="header">
 <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
-<div class="header-actions"><button onclick="window.location.href='index.html'">Back to For You</button></div>
+<div class="header-actions">
+<button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
+<div class="top-menu" id="topMenu">
+<a href="index.html">Home</a>
+<a href="profile.html">My Profile</a>
+<button onclick="doLogout()">Logout</button>
+</div>
+</div>
 </header>
 <div class="create-box">
 <h2>Create Post</h2>
@@ -50,19 +69,44 @@
 <input type="text" id="education" placeholder="Enter education">
 <label>About</label>
 <textarea id="about" placeholder="Write something about yourself or your relative..."></textarea>
+<div class="photo-box">
+<label style="margin:0;">Add Photo</label>
+<p style="font-size:13px; color:#65676b; margin:6px 0;">Upload a photo for this post (Optional)</p>
+<button type="button" onclick="document.getElementById('postPhoto').click()" style="padding:9px 18px; border:1px solid #ddd; border-radius:8px; background:#f0f2f5; font-weight:700; cursor:pointer;">Choose Photo</button>
+<input type="file" id="postPhoto" accept="image/*" style="display:none;" onchange="previewPhoto(this)">
+<img id="photoPreview" alt="Photo Preview">
+<p id="photoName" style="font-size:13px; color:#65676b;"></p>
+</div>
 <button class="post-btn" onclick="publishPost()">Publish Post</button>
 <a href="index.html" class="back-link">Cancel</a>
 </div>
+<div class="bottom-bar">
+<a href="index.html">🏠<br><span style="font-size:11px;">Home</span></a>
+<a href="create-post.html" class="center-btn">+</a>
+<a href="profile.html">👤<br><span style="font-size:11px;">Profile</span></a>
+</div>
+<footer class="footer"><div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script>
 let postType = "self";
+let selectedPhotoName = "";
+function toggleTopMenu(){ const m=document.getElementById("topMenu"); m.style.display=(m.style.display==="block"?"none":"block"); }
+async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
 function selectType(type) {
   postType = type;
   document.getElementById("selfBtn").classList.remove("active");
   document.getElementById("relativeBtn").classList.remove("active");
   if (type === "self") { document.getElementById("selfBtn").classList.add("active"); document.getElementById("relativeFields").style.display = "none"; }
   else { document.getElementById("relativeBtn").classList.add("active"); document.getElementById("relativeFields").style.display = "block"; }
+}
+function previewPhoto(input){
+  if(!input.files || !input.files[0]) return;
+  selectedPhotoName = input.files[0].name;
+  document.getElementById("photoName").textContent = "Selected: " + selectedPhotoName;
+  const reader = new FileReader();
+  reader.onload = function(e){ const img=document.getElementById("photoPreview"); img.src=e.target.result; img.style.display="block"; };
+  reader.readAsDataURL(input.files[0]);
 }
 async function publishPost() {
   const msg = document.getElementById("msg");
@@ -74,8 +118,9 @@ async function publishPost() {
   const about = document.getElementById("about").value.trim();
   if (!fullName || !about) { msg.textContent = "Enter name and about"; msg.style.color = "red"; return; }
   msg.textContent = "Publishing..."; msg.style.color = "green";
-  const content = fullName + " | Age: " + (document.getElementById("age").value || "") + " | " + (document.getElementById("city").value || "") + ", " + (document.getElementById("country").value || "") + " | " + (document.getElementById("education").value || "") + " | " + about + " | Type: " + postType + (postType === "relative" ? " | Relation: " + document.getElementById("relation").value + " | Relative: " + document.getElementById("relativeName").value : "");
-  // Sirf pakke Columns bhejte hain - Taake Error na aaye
+  let content = fullName + " | Age: " + (document.getElementById("age").value || "") + " | " + (document.getElementById("city").value || "") + ", " + (document.getElementById("country").value || "") + " | " + (document.getElementById("education").value || "") + " | " + about + " | Type: " + postType;
+  if (postType === "relative") { content += " | Relation: " + document.getElementById("relation").value + " | Relative: " + document.getElementById("relativeName").value; }
+  if (selectedPhotoName) { content += " | Photo: " + selectedPhotoName; }
   const { error } = await sb.from("posts").insert({ user_id: userData.user.id, content: content, is_deleted: false });
   if (error) { msg.textContent = error.message; msg.style.color = "red"; return; }
   msg.textContent = "Post published successfully!";

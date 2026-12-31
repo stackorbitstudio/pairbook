@@ -12,7 +12,7 @@
 .bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
 body { padding-bottom: 70px; }
 .dots-btn { background: none; border: none; font-size: 20px; cursor: pointer; float: right; }
-.dots-menu { display: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 6px; position: absolute; right: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.dots-menu { display: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 6px; position: absolute; right: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10; }
 .dots-menu button { display: block; width: 100%; padding: 8px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; }
 .post-card { position: relative; }
 </style>
@@ -48,7 +48,6 @@ body { padding-bottom: 70px; }
 <div id="suggested-list"><p>No suggestions yet.</p></div>
 </aside>
 </div>
-<!-- BOTTOM BAR - Home + Create + Profile -->
 <div class="bottom-bar">
 <a href="index.html" class="active">🏠<br><span style="font-size:11px;">Home</span></a>
 <a href="create-post.html" class="center-btn">+</a>
@@ -95,7 +94,7 @@ async function loadRealPosts() {
       feed.appendChild(article);
     });
   } catch (e) { console.log("Feed load skipped"); }
-  }
+}
 function toggleDots(btn) {
   const menu = btn.nextElementSibling;
   if (menu) menu.style.display = (menu.style.display === "block" ? "none" : "block");
@@ -107,13 +106,8 @@ async function deletePost(postId) {
   alert("Post Deleted");
   loadRealPosts();
 }
-  const sb = window.pbSupabase;
-  await sb.from("posts").update({ is_deleted: true, deleted_at: new Date().toISOString() }).eq("id", postId);
-  alert("Post Deleted - UI se gayab ho gaya");
-  loadRealPosts();
-}
 function editPost(postId) {
-  const newText = prompt("Edit your Post - Naya text likho:");
+  const newText = prompt("Edit your Post:");
   if (!newText) return;
   const sb = window.pbSupabase;
   sb.from("posts").update({ content: newText }).eq("id", postId).then(function(){ alert("Post Updated!"); loadRealPosts(); });

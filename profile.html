@@ -3,20 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PairBook - Profile</title>
+<title>PairBook - My Profile</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
 .profile-head { background: #fff; max-width: 700px; margin: 20px auto; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-.cover { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; }
-.profile-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-top: -60px; border: 4px solid #fff; }
+.cover { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; background: #e4e6eb; }
+.profile-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-top: -60px; border: 4px solid #fff; background: #ddd; }
 .stats { display: flex; justify-content: center; gap: 24px; margin: 14px 0; }
 .stats strong { display: block; font-size: 18px; }
 .stats span { color: #65676b; font-size: 13px; }
 .profile-actions button { padding: 9px 18px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; margin: 4px; }
-.btn-follow { background: #1877f2; color: #fff; }
+.btn-edit { background: #1877f2; color: #fff; }
 .btn-msg { background: #e4e6eb; }
+.btn-logout { background: #ffebe8; color: #d00; }
 .info-box { background: #fff; max-width: 700px; margin: 12px auto; padding: 16px; border-radius: 10px; }
 .info-box p { margin: 8px 0; color: #333; }
+.info-box input, .info-box select { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #ddd; border-radius: 8px; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 22px; color: #65676b; text-align: center; flex: 1; }
+.bottom-bar a.active { color: #1877f2; }
+.bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+body { padding-bottom: 70px; }
+.small-btn { font-size: 12px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; background: #f0f2f5; cursor: pointer; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -25,73 +33,133 @@
 <div class="header-actions"><button onclick="window.location.href='index.html'">Back to For You</button></div>
 </header>
 <div class="profile-head">
-<img src="https://via.placeholder.com/700x160" class="cover" alt="Cover">
-<img src="https://via.placeholder.com/120" class="profile-pic" alt="Profile">
+<img id="coverImg" src="https://via.placeholder.com/700x160" class="cover" alt="Cover">
+<br><button class="small-btn" onclick="document.getElementById('coverInput').click()">📷 Change Cover Photo</button>
+<input type="file" id="coverInput" accept="image/*" style="display:none;" onchange="changePhoto('coverImg', this)">
+<br>
+<img id="profileImg" src="https://via.placeholder.com/120" class="profile-pic" alt="Profile">
+<br><button class="small-btn" onclick="document.getElementById('profileInput').click()">📷 Change Profile Photo</button>
+<input type="file" id="profileInput" accept="image/*" style="display:none;" onchange="changePhoto('profileImg', this)">
 <h2 id="profileName">Loading...</h2>
-<p id="profileSub" style="color:#65676b;">...</p>
+<p id="profileSub" style="color:#65676b;">My Profile</p>
+<p id="myEmail" style="color:#65676b; font-size:13px;"></p>
 <div class="stats">
 <div><strong id="followersCount">0</strong><span>Followers</span></div>
 <div><strong id="followingCount">0</strong><span>Following</span></div>
 <div><strong id="likesCount">0</strong><span>Likes</span></div>
 </div>
 <div class="profile-actions">
-<button class="btn-follow" id="followBtn" onclick="toggleFollow(this)">+ Follow</button>
-<button class="btn-msg" onclick="window.location.href='index.html'">Message</button>
+<button class="btn-edit" onclick="toggleEdit()">✏️ Edit Profile</button>
+<button class="btn-msg" onclick="toggleSettings()">⚙️ Settings</button>
+<button class="btn-logout" onclick="doLogout()">Logout</button>
 </div>
+<div id="settingsBox" style="display:none; margin-top:14px; background:#f0f2f5; padding:12px; border-radius:8px; text-align:left;">
+<label><strong>Language</strong></label>
+<select id="langSelect" onchange="changeLang(this.value)"><option value="en">English</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="bn">Bengali</option></select>
+<p style="font-size:13px; margin-top:8px;">🌐 Language • 🔒 Privacy • 📄 Terms • ❓ Help</p>
+<button class="btn-logout" style="width:100%; padding:10px; border:none; border-radius:6px; font-weight:700; cursor:pointer;" onclick="doLogout()">Logout</button>
+</div>
+</div>
+<div class="info-box" id="editBox" style="display:none;">
+<h3>Edit My Profile</h3>
+<label>Full Name - Apna Naam</label>
+<input type="text" id="editName" placeholder="Your Name">
+<label>City</label>
+<input type="text" id="editCity" placeholder="City">
+<label>Country</label>
+<input type="text" id="editCountry" placeholder="Country">
+<label>About - Apne baare me</label>
+<input type="text" id="editAbout" placeholder="About yourself">
+<button class="btn-edit" style="width:100%; padding:11px; border:none; border-radius:8px; font-weight:700; cursor:pointer;" onclick="saveProfile()">Save Profile</button>
 </div>
 <div class="info-box">
-<h3>About</h3>
-<p id="aboutText">No about yet. Create a Post to fill your Profile.</p>
+<h3>About - Meri Profile</h3>
+<p id="aboutText">Loading...</p>
 </div>
 <div class="info-box">
-<h3>Timeline</h3>
+<h3>My Timeline - Meri Posts</h3>
 <div id="timelineList"><p>Loading posts...</p></div>
+</div>
+<div class="bottom-bar">
+<a href="index.html">🏠<br><span style="font-size:11px;">Home</span></a>
+<a href="create-post.html" class="center-btn">+</a>
+<a href="profile.html" class="active">👤<br><span style="font-size:11px;">Profile</span></a>
 </div>
 <footer class="footer"><div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script src="js/main.js"></script>
 <script>
-async function loadProfile() {
+let myId = null;
+let myEmail = "";
+function toggleEdit(){ const b=document.getElementById("editBox"); b.style.display=(b.style.display==="none"?"block":"none"); }
+function toggleSettings(){ const b=document.getElementById("settingsBox"); b.style.display=(b.style.display==="none"?"block":"none"); }
+function changeLang(v){ localStorage.setItem("pb_lang", v); alert("Language Saved: " + v); }
+async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
+function changePhoto(imgId, input){
+  if(!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e){ document.getElementById(imgId).src = e.target.result; localStorage.setItem("pb_" + imgId, e.target.result); };
+  reader.readAsDataURL(input.files[0]);
+}
+async function loadProfile(){
   const sb = window.pbSupabase;
-  if (!sb) return;
+  if(!sb) return;
   const { data: userData } = await sb.auth.getUser();
-  if (!userData || !userData.user) { document.getElementById("profileName").textContent = "Please Login First"; return; }
-  const myId = userData.user.id;
-  // 1. Profile Table se - Sirf Zinda wali
+  if(!userData || !userData.user){ document.getElementById("profileName").textContent="Please Login First"; return; }
+  myId = userData.user.id; myEmail = userData.user.email || "";
+  document.getElementById("myEmail").textContent = myEmail;
+  if(localStorage.getItem("pb_coverImg")) document.getElementById("coverImg").src = localStorage.getItem("pb_coverImg");
+  if(localStorage.getItem("pb_profileImg")) document.getElementById("profileImg").src = localStorage.getItem("pb_profileImg");
+  // Apni Profile - profiles Table se, Post se NAHI
   const { data: prof } = await sb.from("profiles").select("*").eq("id", myId).eq("is_deleted", false).maybeSingle();
-  // 2. Meri Posts - Sirf Zinda wali
-  const { data: myPosts } = await sb.from("posts").select("*").eq("user_id", myId).eq("is_deleted", false).order("created_at", { ascending: false });
-  // 3. Followers / Following - Sirf Zinda wale
+  // Agar profiles me naam nahi hai to localStorage wala naam dikhao - Post wala Relative naam kabhi nahi
+  let myName = "PairBook User";
+  let myAbout = "No about yet. Edit Profile dabake apna About likho.";
+  let myCity = "", myCountry = "";
+  if(prof){
+    if(prof.full_name) myName = prof.full_name;
+    if(prof.bio) myAbout = prof.bio;
+    if(prof.city) myCity = prof.city;
+    if(prof.country) myCountry = prof.country;
+  }
+  if(localStorage.getItem("pb_my_name")) myName = localStorage.getItem("pb_my_name");
+  if(localStorage.getItem("pb_my_about")) myAbout = localStorage.getItem("pb_my_about");
+  if(localStorage.getItem("pb_my_city")) myCity = localStorage.getItem("pb_my_city");
+  if(localStorage.getItem("pb_my_country")) myCountry = localStorage.getItem("pb_my_country");
+  document.getElementById("profileName").textContent = myName;
+  document.getElementById("profileSub").textContent = (myCity ? myCity + " • " : "") + (myCountry ? myCountry : "PairBook Member");
+  document.getElementById("aboutText").textContent = myAbout;
+  document.getElementById("editName").value = myName === "PairBook User" ? "" : myName;
+  document.getElementById("editCity").value = myCity;
+  document.getElementById("editCountry").value = myCountry;
+  document.getElementById("editAbout").value = myAbout === "No about yet. Edit Profile dabake apna About likho." ? "" : myAbout;
   const { count: followers } = await sb.from("follows").select("*", { count: "exact", head: true }).eq("following_id", myId).eq("is_deleted", false);
   const { count: following } = await sb.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", myId).eq("is_deleted", false);
-
-  let displayName = "PairBook User";
-  let about = "No about yet.";
-  if (myPosts && myPosts.length > 0 && myPosts[0].content) {
-    displayName = myPosts[0].content.split(" | ")[0] || displayName;
-    about = myPosts[0].content;
-  }
-  if (prof && prof.full_name) displayName = prof.full_name;
-  document.getElementById("profileName").textContent = displayName;
-  document.getElementById("profileSub").textContent = prof ? (prof.city || "") + " • " + (prof.country || "") : "PairBook Member";
-  document.getElementById("aboutText").textContent = about;
   document.getElementById("followersCount").textContent = followers || 0;
   document.getElementById("followingCount").textContent = following || 0;
-  // Timeline
+  const { data: myPosts } = await sb.from("posts").select("*").eq("user_id", myId).eq("is_deleted", false).order("created_at", { ascending: false });
+  document.getElementById("likesCount").textContent = myPosts ? myPosts.length : 0;
   const tl = document.getElementById("timelineList");
-  if (!myPosts || myPosts.length === 0) { tl.innerHTML = "<p>No posts yet. Be the first to create a real post.</p>"; }
-  else {
-    tl.innerHTML = "";
-    myPosts.forEach(function(p){
-      const div = document.createElement("p");
-      div.textContent = "• " + p.content + " - " + new Date(p.created_at).toLocaleString();
-      tl.appendChild(div);
-    });
+  if(!myPosts || myPosts.length === 0){ tl.innerHTML = "<p>No posts yet.</p>"; }
+  else { tl.innerHTML=""; myPosts.forEach(function(p){ const div=document.createElement("p"); div.textContent="• " + p.content + " - " + new Date(p.created_at).toLocaleString(); tl.appendChild(div); }); }
+}
+async function saveProfile(){
+  const name = document.getElementById("editName").value.trim();
+  const city = document.getElementById("editCity").value.trim();
+  const country = document.getElementById("editCountry").value.trim();
+  const about = document.getElementById("editAbout").value.trim();
+  if(!name){ alert("Enter your Name"); return; }
+  localStorage.setItem("pb_my_name", name);
+  localStorage.setItem("pb_my_city", city);
+  localStorage.setItem("pb_my_country", country);
+  localStorage.setItem("pb_my_about", about);
+  const sb = window.pbSupabase;
+  if(sb && myId){
+    await sb.from("profiles").upsert({ id: myId, full_name: name, city: city, country: country, bio: about, is_deleted: false });
   }
-  // Apni Profile par Follow Button chhupao
-  const fb = document.getElementById("followBtn");
-  if (fb) fb.style.display = "none";
+  alert("Profile Saved!");
+  loadProfile();
 }
 loadProfile();
 </script>

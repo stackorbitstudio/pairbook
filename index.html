@@ -9,9 +9,7 @@
 <body>
 <header class="header">
 <div class="logo">PairBook</div>
-<div class="search">
-<input type="text" placeholder="Search PairBook">
-</div>
+<div class="search"><input type="text" placeholder="Search PairBook"></div>
 <div class="header-actions" id="headerActions">
 <button onclick="goToCreate()">+ Create Post</button>
 <button id="authBtn" onclick="goToLogin()">Login</button>
@@ -31,24 +29,16 @@
 <h2>For You</h2>
 <p class="subtitle">Discover profiles liked by people you follow</p>
 <div id="feed-list">
-<div id="empty-state">
-<p>No posts yet.</p>
-<p>Be the first to create a real post.</p>
-<button onclick="goToCreate()">+ Create Post</button>
-</div>
+<div id="empty-state"><p>No posts yet.</p><p>Be the first to create a real post.</p><button onclick="goToCreate()">+ Create Post</button></div>
 </div>
 </main>
 <aside class="rightbar">
 <h3>Suggested For You</h3>
-<div id="suggested-list">
-<p>No suggestions yet.</p>
-</div>
+<div id="suggested-list"><p>No suggestions yet.</p></div>
 </aside>
 </div>
 <footer class="footer">
-<div>
-<span>English</span> • <span>Urdu</span> • <span>Arabic</span> • <span>Hindi</span> • <span>Bengali</span> • <span>+</span>
-</div>
+<div><span>English</span> • <span>Urdu</span> • <span>Arabic</span> • <span>Hindi</span> • <span>Bengali</span> • <span>+</span></div>
 <div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -60,19 +50,22 @@ async function loadRealPosts() {
   const sb = window.pbSupabase;
   if (!sb) return;
   try {
-    const { data, error } = await sb.from("posts").select("*").order("created_at", { ascending: false }).limit(20);
+    // Sirf Zinda Post - Delete wala kabhi nahi dikhega
+    const { data, error } = await sb.from("posts").select("*").eq("is_deleted", false).order("created_at", { ascending: false }).limit(20);
     if (error || !data || data.length === 0) return;
     feed.innerHTML = "";
     data.forEach(function(post) {
       const article = document.createElement("article");
       article.className = "post-card";
       article.setAttribute("data-post-id", post.id);
-      article.innerHTML = '<div class="post-top"><div><strong>' + (post.author_name || "User") + '</strong><div class="post-meta">' + (post.created_at || "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">Like <span>' + (post.likes_count || 0) + '</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" onclick="toggleFollow(this)">+ Follow</button><button onclick="goToProfile()">View Profile</button></div>';
+      // Naam content se nikalte hain - "Naam | Age..." me se pehla hissa Naam hai
+      let displayName = "PairBook User";
+      if (post.content && post.content.indexOf(" | ") > 0) { displayName = post.content.split(" | ")[0]; }
+      else if (post.content) { displayName = post.content.substring(0, 30); }
+      article.innerHTML = '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">Like <span>0</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">+ Follow</button><button onclick="goToProfile()">View Profile</button></div>';
       feed.appendChild(article);
     });
-  } catch (e) {
-    console.log("Feed load skipped");
-  }
+  } catch (e) { console.log("Feed load skipped"); }
 }
 async function updateHeader() {
   const sb = window.pbSupabase;
@@ -80,16 +73,8 @@ async function updateHeader() {
   const { data } = await sb.auth.getSession();
   const btn = document.getElementById("authBtn");
   if (!btn) return;
-  if (data && data.session) {
-    btn.textContent = "Logout";
-    btn.onclick = async function() {
-      await sb.auth.signOut();
-      window.location.reload();
-    };
-  } else {
-    btn.textContent = "Login";
-    btn.onclick = function() { window.location.href = "login.html"; };
-  }
+  if (data && data.session) { btn.textContent = "Logout"; btn.onclick = async function() { await sb.auth.signOut(); window.location.reload(); }; }
+  else { btn.textContent = "Login"; btn.onclick = function() { window.location.href = "login.html"; }; }
 }
 loadRealPosts();
 updateHeader();

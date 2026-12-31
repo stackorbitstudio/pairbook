@@ -73,22 +73,29 @@ async function loadRealPosts() {
     const { data, error } = await sb.from("posts").select("*").eq("is_deleted", false).order("created_at", { ascending: false }).limit(20);
     if (error || !data || data.length === 0) return;
     feed.innerHTML = "";
+    const { data: allLikes } = await sb.from("post_likes").select("post_id").eq("is_deleted", false);
+    const likeCounts = {};
+    (allLikes || []).forEach(function(l){ likeCounts[l.post_id] = (likeCounts[l.post_id] || 0) + 1; });
     data.forEach(function(post) {
       const article = document.createElement("article");
       article.className = "post-card";
       article.setAttribute("data-post-id", post.id);
       let displayName = "PairBook User";
       if (post.content && post.content.indexOf(" | ") > 0) { displayName = post.content.split(" | ")[0]; }
-      // 3 Dots sirf apni Post par dikhega
       let dotsHtml = "";
       if (myUserId && post.user_id === myUserId) {
         dotsHtml = '<button class="dots-btn" onclick="toggleDots(this)">⋯</button><div class="dots-menu"><button onclick="editPost(\'' + post.id + '\')">✏️ Edit Post</button><button onclick="deletePost(\'' + post.id + '\')">🗑️ Delete Post</button></div>';
       }
-      article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">Like <span>0</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">+ Follow</button><button onclick="goToProfile()">View Profile</button></div>';
+      const isLiked = localStorage.getItem("like_" + post.id) === "1";
+      const likeClass = isLiked ? "like-btn active" : "like-btn";
+      const likeCount = likeCounts[post.id] || (isLiked ? 1 : 0);
+      const isFollowed = localStorage.getItem("follow_" + post.user_id) === "1";
+      const followText = isFollowed ? "Following ✓" : "+ Follow";
+      article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="' + likeClass + '" onclick="toggleLike(this)">Like <span>' + likeCount + '</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">' + followText + '</button><button onclick="goToProfile()">View Profile</button></div>';
       feed.appendChild(article);
     });
   } catch (e) { console.log("Feed load skipped"); }
-}
+  }
 function toggleDots(btn) {
   const menu = btn.nextElementSibling;
   if (menu) menu.style.display = (menu.style.display === "block" ? "none" : "block");

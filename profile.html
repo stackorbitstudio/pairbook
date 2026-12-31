@@ -6,6 +6,11 @@
 <title>PairBook - My Profile</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
+.top-menu-btn { font-size: 26px; background: none; border: none; cursor: pointer; padding: 6px 10px; }
+.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
+.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #111; }
+.top-menu button:hover, .top-menu a:hover { background: #f0f2f5; border-radius: 8px; }
+.header { position: relative; }
 .profile-head { background: #fff; max-width: 700px; margin: 20px auto; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 .cover { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; background: #e4e6eb; }
 .profile-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-top: -60px; border: 4px solid #fff; background: #ddd; }
@@ -25,20 +30,43 @@
 .bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
 body { padding-bottom: 70px; }
 .small-btn { font-size: 12px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; background: #f0f2f5; cursor: pointer; font-weight: 600; }
+.settings-panel { display: none; background: #fff; max-width: 700px; margin: 12px auto; padding: 16px; border-radius: 10px; }
+.settings-panel select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 6px; }
 </style>
 </head>
 <body>
 <header class="header">
 <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
-<div class="header-actions"><button onclick="window.location.href='index.html'">Back to For You</button></div>
+<div class="header-actions">
+<button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
+<div class="top-menu" id="topMenu">
+<a href="index.html">Home</a>
+<a href="create-post.html">Create Post</a>
+<button onclick="toggleSettingsPanel()">Settings</button>
+<button onclick="doLogout()">Logout</button>
+</div>
+</div>
 </header>
+<div class="settings-panel" id="settingsPanel">
+<h3>Settings</h3>
+<label>Language</label>
+<select id="langSelect" onchange="saveLanguage(this.value)">
+<option value="en">English</option>
+<option value="ur">Urdu</option>
+<option value="ar">Arabic</option>
+<option value="hi">Hindi</option>
+<option value="bn">Bengali</option>
+</select>
+<p style="margin-top:12px;"><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Help</a></p>
+<button onclick="doLogout()" style="width:100%; padding:10px; background:#ffebe8; color:#d00; border:none; border-radius:8px; font-weight:700; cursor:pointer; margin-top:8px;">Logout</button>
+</div>
 <div class="profile-head">
 <img id="coverImg" src="https://via.placeholder.com/700x160" class="cover" alt="Cover">
-<br><button class="small-btn" onclick="document.getElementById('coverInput').click()">📷 Change Cover Photo</button>
+<br><button class="small-btn" onclick="document.getElementById('coverInput').click()">Change Cover Photo</button>
 <input type="file" id="coverInput" accept="image/*" style="display:none;" onchange="changePhoto('coverImg', this)">
 <br>
 <img id="profileImg" src="https://via.placeholder.com/120" class="profile-pic" alt="Profile">
-<br><button class="small-btn" onclick="document.getElementById('profileInput').click()">📷 Change Profile Photo</button>
+<br><button class="small-btn" onclick="document.getElementById('profileInput').click()">Change Profile Photo</button>
 <input type="file" id="profileInput" accept="image/*" style="display:none;" onchange="changePhoto('profileImg', this)">
 <h2 id="profileName">Loading...</h2>
 <p id="profileSub" style="color:#65676b;">My Profile</p>
@@ -49,35 +77,29 @@ body { padding-bottom: 70px; }
 <div><strong id="likesCount">0</strong><span>Likes</span></div>
 </div>
 <div class="profile-actions">
-<button class="btn-edit" onclick="toggleEdit()">✏️ Edit Profile</button>
-<button class="btn-msg" onclick="toggleSettings()">⚙️ Settings</button>
+<button class="btn-edit" onclick="toggleEdit()">Edit Profile</button>
+<button class="btn-msg" onclick="toggleSettingsPanel()">Settings</button>
 <button class="btn-logout" onclick="doLogout()">Logout</button>
-</div>
-<div id="settingsBox" style="display:none; margin-top:14px; background:#f0f2f5; padding:12px; border-radius:8px; text-align:left;">
-<label><strong>Language</strong></label>
-<select id="langSelect" onchange="changeLang(this.value)"><option value="en">English</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="bn">Bengali</option></select>
-<p style="font-size:13px; margin-top:8px;">🌐 Language • 🔒 Privacy • 📄 Terms • ❓ Help</p>
-<button class="btn-logout" style="width:100%; padding:10px; border:none; border-radius:6px; font-weight:700; cursor:pointer;" onclick="doLogout()">Logout</button>
 </div>
 </div>
 <div class="info-box" id="editBox" style="display:none;">
 <h3>Edit My Profile</h3>
-<label>Full Name - Apna Naam</label>
+<label>Full Name</label>
 <input type="text" id="editName" placeholder="Your Name">
 <label>City</label>
 <input type="text" id="editCity" placeholder="City">
 <label>Country</label>
 <input type="text" id="editCountry" placeholder="Country">
-<label>About - Apne baare me</label>
+<label>About</label>
 <input type="text" id="editAbout" placeholder="About yourself">
 <button class="btn-edit" style="width:100%; padding:11px; border:none; border-radius:8px; font-weight:700; cursor:pointer;" onclick="saveProfile()">Save Profile</button>
 </div>
 <div class="info-box">
-<h3>About - Meri Profile</h3>
+<h3>About</h3>
 <p id="aboutText">Loading...</p>
 </div>
 <div class="info-box">
-<h3>My Timeline - Meri Posts</h3>
+<h3>My Timeline</h3>
 <div id="timelineList"><p>Loading posts...</p></div>
 </div>
 <div class="bottom-bar">
@@ -91,11 +113,11 @@ body { padding-bottom: 70px; }
 <script src="js/main.js"></script>
 <script>
 let myId = null;
-let myEmail = "";
-function toggleEdit(){ const b=document.getElementById("editBox"); b.style.display=(b.style.display==="none"?"block":"none"); }
-function toggleSettings(){ const b=document.getElementById("settingsBox"); b.style.display=(b.style.display==="none"?"block":"none"); }
-function changeLang(v){ localStorage.setItem("pb_lang", v); alert("Language Saved: " + v); }
+function toggleTopMenu(){ const m=document.getElementById("topMenu"); m.style.display=(m.style.display==="block"?"none":"block"); }
+function toggleSettingsPanel(){ const m=document.getElementById("topMenu"); if(m) m.style.display="none"; const p=document.getElementById("settingsPanel"); p.style.display=(p.style.display==="block"?"none":"block"); }
+function saveLanguage(v){ localStorage.setItem("pb_lang", v); alert("Language Saved: " + v); }
 async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
+function toggleEdit(){ const b=document.getElementById("editBox"); b.style.display=(b.style.display==="none"?"block":"none"); }
 function changePhoto(imgId, input){
   if(!input.files || !input.files[0]) return;
   const reader = new FileReader();
@@ -107,15 +129,13 @@ async function loadProfile(){
   if(!sb) return;
   const { data: userData } = await sb.auth.getUser();
   if(!userData || !userData.user){ document.getElementById("profileName").textContent="Please Login First"; return; }
-  myId = userData.user.id; myEmail = userData.user.email || "";
-  document.getElementById("myEmail").textContent = myEmail;
+  myId = userData.user.id;
+  document.getElementById("myEmail").textContent = userData.user.email || "";
   if(localStorage.getItem("pb_coverImg")) document.getElementById("coverImg").src = localStorage.getItem("pb_coverImg");
   if(localStorage.getItem("pb_profileImg")) document.getElementById("profileImg").src = localStorage.getItem("pb_profileImg");
-  // Apni Profile - profiles Table se, Post se NAHI
   const { data: prof } = await sb.from("profiles").select("*").eq("id", myId).eq("is_deleted", false).maybeSingle();
-  // Agar profiles me naam nahi hai to localStorage wala naam dikhao - Post wala Relative naam kabhi nahi
   let myName = "PairBook User";
-  let myAbout = "No about yet. Edit Profile dabake apna About likho.";
+  let myAbout = "No about yet. Tap Edit Profile to add your About.";
   let myCity = "", myCountry = "";
   if(prof){
     if(prof.full_name) myName = prof.full_name;
@@ -133,7 +153,7 @@ async function loadProfile(){
   document.getElementById("editName").value = myName === "PairBook User" ? "" : myName;
   document.getElementById("editCity").value = myCity;
   document.getElementById("editCountry").value = myCountry;
-  document.getElementById("editAbout").value = myAbout === "No about yet. Edit Profile dabake apna About likho." ? "" : myAbout;
+  document.getElementById("editAbout").value = myAbout === "No about yet. Tap Edit Profile to add your About." ? "" : myAbout;
   const { count: followers } = await sb.from("follows").select("*", { count: "exact", head: true }).eq("following_id", myId).eq("is_deleted", false);
   const { count: following } = await sb.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", myId).eq("is_deleted", false);
   document.getElementById("followersCount").textContent = followers || 0;
@@ -143,6 +163,7 @@ async function loadProfile(){
   const tl = document.getElementById("timelineList");
   if(!myPosts || myPosts.length === 0){ tl.innerHTML = "<p>No posts yet.</p>"; }
   else { tl.innerHTML=""; myPosts.forEach(function(p){ const div=document.createElement("p"); div.textContent="• " + p.content + " - " + new Date(p.created_at).toLocaleString(); tl.appendChild(div); }); }
+  const sel = document.getElementById("langSelect"); if(sel) sel.value = localStorage.getItem("pb_lang") || "en";
 }
 async function saveProfile(){
   const name = document.getElementById("editName").value.trim();

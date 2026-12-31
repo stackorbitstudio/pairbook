@@ -6,41 +6,53 @@
 <title>Pairbook - For You</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-:root { --pink: #E91E63; --pink-dark: #C2185B; --pink-light: #FCE4EC; }
-.header { background: var(--pink) !important; position: relative; }
-.header .logo { color: #fff !important; font-size: 28px; font-weight: 800; cursor: pointer; letter-spacing: -0.5px; }
-.header .search input { background: #fff; border: none; }
-.top-menu-btn { font-size: 26px; background: var(--pink-dark); color: #fff; border: none; cursor: pointer; padding: 6px 12px; border-radius: 8px; }
-.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
-.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #111; }
+:root { --pink: #FF8FAB; --pink-dark: #FF5C8A; --pink-light: #FFF0F3; --gold: #C9A86A; --text: #2B2B2B; }
+body { color: var(--text); background: #FFF8F9; }
+.header { background: var(--pink) !important; position: relative; padding: 10px 12px !important; display: flex; align-items: center; gap: 8px; }
+.header .logo { color: #fff !important; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; font-style: italic; letter-spacing: 0.5px; text-shadow: 0 1px 0 rgba(0,0,0,0.10); cursor: pointer; white-space: nowrap; }
+.header .logo span { color: #FFF2CC; font-style: normal; }
+.header .search { flex: 1; position: relative; }
+.header .search input { width: 100%; background: #fff; border: none; border-radius: 20px; padding: 9px 12px 9px 34px; font-size: 14px; outline: none; }
+.header .search::before { content: "🔍"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 15px; }
+.top-menu-btn { width: 38px; height: 38px; min-width: 38px; font-size: 18px; background: #fff; color: var(--pink-dark); border: none; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
+.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #222; }
 .top-menu button:hover, .top-menu a:hover { background: var(--pink-light); border-radius: 8px; }
-.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--pink) !important; display: flex; justify-content: space-around; align-items: center; padding: 8px 0; border-top: none; z-index: 100; }
-.bottom-bar a { text-decoration: none; font-size: 22px; color: rgba(255,255,255,0.8); text-align: center; flex: 1; }
+/* Sidebar - Narrow */
+.sidebar { width: 170px !important; min-width: 170px !important; }
+.sidebar a { font-size: 14px !important; padding: 9px 10px !important; }
+.main { gap: 12px !important; }
+@media (max-width: 768px) { .sidebar, .rightbar { display: none !important; } .main { padding: 10px !important; } }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--pink) !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; border-top: none; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
 .bottom-bar a.active { color: #fff; }
-.bottom-bar a span { color: #fff; }
-.bottom-bar .center-btn { background: #fff !important; color: var(--pink) !important; border-radius: 12px; width: 44px; height: 44px; line-height: 44px; font-size: 26px; box-shadow: none; margin-top: 0; font-weight: 800; }
-body { padding-bottom: 70px; }
+.bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
+.bottom-bar .center-btn { background: #fff !important; color: var(--pink-dark) !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; box-shadow: none; margin-top: 0; font-weight: 800; }
+body { padding-bottom: 62px; }
 .dots-btn { background: none; border: none; font-size: 20px; cursor: pointer; float: right; }
 .dots-menu { display: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 6px; position: absolute; right: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10; }
 .dots-menu button { display: block; width: 100%; padding: 8px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; }
 .post-card { position: relative; }
-.like-btn.active, .follow-btn.active { background: var(--pink) !important; color: #fff !important; border-color: var(--pink) !important; }
+.post-text { color: #333; font-size: 15px; line-height: 1.5; }
+/* Post Buttons - Small + Styled */
+.post-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.post-actions button { padding: 7px 10px !important; font-size: 13px !important; border-radius: 20px !important; border: 1px solid #F1D6DE !important; background: #FFF0F3 !important; color: #333 !important; font-weight: 600; cursor: pointer; flex: 1; white-space: nowrap; }
+.post-actions button.active { background: var(--pink-dark) !important; color: #fff !important; border-color: var(--pink-dark) !important; }
 .settings-panel { display: none; background: #fff; max-width: 700px; margin: 12px auto; padding: 16px; border-radius: 10px; }
 .settings-panel select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 6px; }
+h2 { color: #3A2A2E; }
 </style>
 </head>
 <body>
 <header class="header">
-<div class="logo" onclick="window.location.href='index.html'">Pairbook</div>
+<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
 <div class="search"><input type="text" placeholder="Search Pairbook"></div>
-<div class="header-actions">
 <button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
 <div class="top-menu" id="topMenu">
 <a href="create-post.html">+ Create Post</a>
 <a href="profile.html">My Profile</a>
 <button onclick="toggleSettingsPanel()">Settings</button>
 <button id="authBtn" onclick="goToLogin()">Login</button>
-</div>
 </div>
 </header>
 <div class="main">
@@ -66,7 +78,7 @@ body { padding-bottom: 70px; }
 <option value="bn">Bengali</option>
 </select>
 <p style="margin-top:12px;"><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Help</a></p>
-<button onclick="doLogout()" style="width:100%; padding:10px; background:#ffebe8; color:#d00; border:none; border-radius:8px; font-weight:700; cursor:pointer; margin-top:8px;">Logout</button>
+<button onclick="doLogout()" style="width:100%; padding:10px; background:#FFF0F3; color:#C2185B; border:none; border-radius:8px; font-weight:700; cursor:pointer; margin-top:8px;">Logout</button>
 </div>
 <div id="feed-list">
 <div id="empty-state"><p>No posts yet.</p><p>Be the first to create a real post.</p><button onclick="goToCreate()">+ Create Post</button></div>
@@ -78,10 +90,11 @@ body { padding-bottom: 70px; }
 </aside>
 </div>
 <div class="bottom-bar">
-<a href="index.html" class="active">🏠<br><span style="font-size:11px;">Home</span></a>
-<a href="followers.html">👥<br><span style="font-size:11px;">Followers</span></a>
+<a href="index.html" class="active">🏠<span>Home</span></a>
+<a href="followers.html">👥<span>Followers</span></a>
 <a href="create-post.html" class="center-btn">+</a>
-<a href="profile.html">👤<br><span style="font-size:11px;">Profile</span></a>
+<a href="#">💬<span>Messages</span></a>
+<a href="profile.html">👤<span>Profile</span></a>
 </div>
 <footer class="footer">
 <div>Pairbook © 2026 • Privacy • Terms • Help • 100% Free</div>
@@ -95,6 +108,13 @@ function toggleTopMenu(){ const m=document.getElementById("topMenu"); m.style.di
 function toggleSettingsPanel(){ document.getElementById("topMenu").style.display="none"; const p=document.getElementById("settingsPanel"); p.style.display=(p.style.display==="block"?"none":"block"); }
 function saveLanguage(v){ localStorage.setItem("pb_lang", v); alert("Language Saved: " + v); }
 async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
+function sharePost(btn){
+  const card = btn.closest(".post-card");
+  const text = card ? card.querySelector(".post-text").textContent : "Pairbook Post";
+  if (navigator.share) { navigator.share({ title: "Pairbook", text: text, url: window.location.href }); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(text); alert("Post Link Copied!"); }
+  else { alert("Share: " + text); }
+}
 async function loadRealPosts() {
   const feed = document.getElementById("feed-list");
   const sb = window.pbSupabase;
@@ -123,7 +143,7 @@ async function loadRealPosts() {
       const likeCount = likeCounts[post.id] || (isLiked ? 1 : 0);
       const isFollowed = localStorage.getItem("follow_" + post.user_id) === "1";
       const followText = isFollowed ? "Following" : "+ Follow";
-      article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="' + likeClass + '" onclick="toggleLike(this)">Like <span>' + likeCount + '</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">' + followText + '</button><button onclick="goToProfile()">View Profile</button></div>';
+      article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="' + likeClass + '" onclick="toggleLike(this)">👍 Like <span>' + likeCount + '</span></button><button class="dislike-btn" onclick="toggleDislike(this)">👎 Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">' + followText + '</button><button onclick="sharePost(this)">↗ Share</button><button onclick="goToProfile()">View Profile</button></div>';
       feed.appendChild(article);
     });
   } catch (e) { console.log("Feed load skipped"); }

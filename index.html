@@ -101,7 +101,12 @@ function toggleDots(btn) {
   if (menu) menu.style.display = (menu.style.display === "block" ? "none" : "block");
 }
 async function deletePost(postId) {
-  if (!confirm("Delete this post? Backend me record safe rahega, sirf UI se gayab hoga.")) return;
+  if (!confirm("Delete this post?")) return;
+  const sb = window.pbSupabase;
+  await sb.from("posts").update({ is_deleted: true, deleted_at: new Date().toISOString() }).eq("id", postId);
+  alert("Post Deleted");
+  loadRealPosts();
+}
   const sb = window.pbSupabase;
   await sb.from("posts").update({ is_deleted: true, deleted_at: new Date().toISOString() }).eq("id", postId);
   alert("Post Deleted - UI se gayab ho gaya");

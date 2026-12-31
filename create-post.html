@@ -22,9 +22,7 @@
 <body>
 <header class="header">
 <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
-<div class="header-actions">
-<button onclick="window.location.href='index.html'">Back to For You</button>
-</div>
+<div class="header-actions"><button onclick="window.location.href='index.html'">Back to For You</button></div>
 </header>
 <div class="create-box">
 <h2>Create Post</h2>
@@ -63,13 +61,8 @@ function selectType(type) {
   postType = type;
   document.getElementById("selfBtn").classList.remove("active");
   document.getElementById("relativeBtn").classList.remove("active");
-  if (type === "self") {
-    document.getElementById("selfBtn").classList.add("active");
-    document.getElementById("relativeFields").style.display = "none";
-  } else {
-    document.getElementById("relativeBtn").classList.add("active");
-    document.getElementById("relativeFields").style.display = "block";
-  }
+  if (type === "self") { document.getElementById("selfBtn").classList.add("active"); document.getElementById("relativeFields").style.display = "none"; }
+  else { document.getElementById("relativeBtn").classList.add("active"); document.getElementById("relativeFields").style.display = "block"; }
 }
 async function publishPost() {
   const msg = document.getElementById("msg");
@@ -81,22 +74,9 @@ async function publishPost() {
   const about = document.getElementById("about").value.trim();
   if (!fullName || !about) { msg.textContent = "Enter name and about"; msg.style.color = "red"; return; }
   msg.textContent = "Publishing..."; msg.style.color = "green";
-  const content = fullName + " | Age: " + (document.getElementById("age").value || "") + " | " + (document.getElementById("city").value || "") + ", " + (document.getElementById("country").value || "") + " | " + (document.getElementById("education").value || "") + " | " + about;
-  const { error } = await sb.from("posts").insert({
-    user_id: userData.user.id,
-    author_name: fullName,
-    full_name: fullName,
-    age: document.getElementById("age").value ? parseInt(document.getElementById("age").value) : null,
-    city: document.getElementById("city").value,
-    country: document.getElementById("country").value,
-    education: document.getElementById("education").value,
-    about: about,
-    content: content,
-    post_type: postType,
-    relation: postType === "relative" ? document.getElementById("relation").value : null,
-    relative_name: postType === "relative" ? document.getElementById("relativeName").value : null,
-    likes_count: 0
-  });
+  const content = fullName + " | Age: " + (document.getElementById("age").value || "") + " | " + (document.getElementById("city").value || "") + ", " + (document.getElementById("country").value || "") + " | " + (document.getElementById("education").value || "") + " | " + about + " | Type: " + postType + (postType === "relative" ? " | Relation: " + document.getElementById("relation").value + " | Relative: " + document.getElementById("relativeName").value : "");
+  // Sirf pakke Columns bhejte hain - Taake Error na aaye
+  const { error } = await sb.from("posts").insert({ user_id: userData.user.id, content: content, is_deleted: false });
   if (error) { msg.textContent = error.message; msg.style.color = "red"; return; }
   msg.textContent = "Post published successfully!";
   setTimeout(function(){ window.location.href = "index.html"; }, 800);

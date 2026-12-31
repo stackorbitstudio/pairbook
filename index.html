@@ -9,16 +9,15 @@
 :root { --pink: #FF8FAB; --pink-dark: #FF5C8A; --pink-light: #FFF0F3; --gold: #C9A86A; --text: #2B2B2B; }
 body { color: var(--text); background: #FFF8F9; }
 .header { background: var(--pink) !important; position: relative; padding: 10px 12px !important; display: flex; align-items: center; gap: 8px; }
-.header .logo { color: #fff !important; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; font-style: italic; letter-spacing: 0.5px; text-shadow: 0 1px 0 rgba(0,0,0,0.10); cursor: pointer; white-space: nowrap; }
+.header .logo { color: #fff !important; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; font-style: italic; letter-spacing: 0.5px; cursor: pointer; white-space: nowrap; }
 .header .logo span { color: #FFF2CC; font-style: normal; }
 .header .search { flex: 1; position: relative; }
 .header .search input { width: 100%; background: #fff; border: none; border-radius: 20px; padding: 9px 12px 9px 34px; font-size: 14px; outline: none; }
 .header .search::before { content: "🔍"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 15px; }
 .top-menu-btn { width: 38px; height: 38px; min-width: 38px; font-size: 18px; background: #fff; color: var(--pink-dark); border: none; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
-.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #222; }
+.top-menu { display: none; position: absolute; top: 60px; right: 8px; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; width: 170px; padding: 4px; }
+.top-menu button, .top-menu a { display: block; width: 100%; padding: 10px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; color: #222; white-space: nowrap; }
 .top-menu button:hover, .top-menu a:hover { background: var(--pink-light); border-radius: 8px; }
-/* Sidebar - Narrow */
 .sidebar { width: 170px !important; min-width: 170px !important; }
 .sidebar a { font-size: 14px !important; padding: 9px 10px !important; }
 .main { gap: 12px !important; }
@@ -34,7 +33,7 @@ body { padding-bottom: 62px; }
 .dots-menu button { display: block; width: 100%; padding: 8px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; }
 .post-card { position: relative; }
 .post-text { color: #333; font-size: 15px; line-height: 1.5; }
-/* Post Buttons - Small + Styled */
+.post-img { width: 100%; border-radius: 10px; margin: 10px 0; display: block; }
 .post-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .post-actions button { padding: 7px 10px !important; font-size: 13px !important; border-radius: 20px !important; border: 1px solid #F1D6DE !important; background: #FFF0F3 !important; color: #333 !important; font-weight: 600; cursor: pointer; flex: 1; white-space: nowrap; }
 .post-actions button.active { background: var(--pink-dark) !important; color: #fff !important; border-color: var(--pink-dark) !important; }
@@ -143,7 +142,13 @@ async function loadRealPosts() {
       const likeCount = likeCounts[post.id] || (isLiked ? 1 : 0);
       const isFollowed = localStorage.getItem("follow_" + post.user_id) === "1";
       const followText = isFollowed ? "Following" : "+ Follow";
-      article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="' + likeClass + '" onclick="toggleLike(this)">👍 Like <span>' + likeCount + '</span></button><button class="dislike-btn" onclick="toggleDislike(this)">👎 Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">' + followText + '</button><button onclick="sharePost(this)">↗ Share</button><button onclick="goToProfile()">View Profile</button></div>';
+      // Photo - Agar PhotoURL hai to Tasveer dikhao, Path / Naam kabhi mat dikhao
+      let photoHtml = "";
+      let cleanContent = post.content || "";
+      const photoMatch = cleanContent.match(/PhotoURL:\s*(https?:\/\/[^\s|]+)/);
+      if (photoMatch) { photoHtml = '<img src="' + photoMatch[1] + '" class="post-img" alt="Post Photo">'; }
+      cleanContent = cleanContent.replace(/\| PhotoURL:\s*https?:\/\/[^\s|]+/g, "").replace(/\| Photo:\s*[^\|]+/g, "");
+      article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + photoHtml + '<p class="post-text">' + cleanContent + '</p>' + '<div class="post-actions"><button class="' + likeClass + '" onclick="toggleLike(this)">👍 Like <span>' + likeCount + '</span></button><button class="dislike-btn" onclick="toggleDislike(this)">👎 Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">' + followText + '</button><button onclick="sharePost(this)">↗ Share</button><button onclick="goToProfile()">View Profile</button></div>';
       feed.appendChild(article);
     });
   } catch (e) { console.log("Feed load skipped"); }

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PairBook - For You</title>
 <link rel="stylesheet" href="css/style.css">
+<style>
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 22px; color: #65676b; text-align: center; flex: 1; }
+.bottom-bar a.active { color: #1877f2; }
+.bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+body { padding-bottom: 70px; }
+.dots-btn { background: none; border: none; font-size: 20px; cursor: pointer; float: right; }
+.dots-menu { display: none; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 6px; position: absolute; right: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.dots-menu button { display: block; width: 100%; padding: 8px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; }
+.post-card { position: relative; }
+</style>
 </head>
 <body>
 <header class="header">
@@ -37,6 +48,12 @@
 <div id="suggested-list"><p>No suggestions yet.</p></div>
 </aside>
 </div>
+<!-- BOTTOM BAR - Home + Create + Profile -->
+<div class="bottom-bar">
+<a href="index.html" class="active">🏠<br><span style="font-size:11px;">Home</span></a>
+<a href="create-post.html" class="center-btn">+</a>
+<a href="profile.html">👤<br><span style="font-size:11px;">Profile</span></a>
+</div>
 <footer class="footer">
 <div><span>English</span> • <span>Urdu</span> • <span>Arabic</span> • <span>Hindi</span> • <span>Bengali</span> • <span>+</span></div>
 <div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div>
@@ -45,12 +62,14 @@
 <script src="js/supabase.js"></script>
 <script src="js/main.js"></script>
 <script>
+let myUserId = null;
 async function loadRealPosts() {
   const feed = document.getElementById("feed-list");
   const sb = window.pbSupabase;
   if (!sb) return;
+  const { data: u } = await sb.auth.getUser();
+  if (u && u.user) myUserId = u.user.id;
   try {
-    // Sirf Zinda Post - Delete wala kabhi nahi dikhega
     const { data, error } = await sb.from("posts").select("*").eq("is_deleted", false).order("created_at", { ascending: false }).limit(20);
     if (error || !data || data.length === 0) return;
     feed.innerHTML = "";
@@ -58,14 +77,34 @@ async function loadRealPosts() {
       const article = document.createElement("article");
       article.className = "post-card";
       article.setAttribute("data-post-id", post.id);
-      // Naam content se nikalte hain - "Naam | Age..." me se pehla hissa Naam hai
       let displayName = "PairBook User";
       if (post.content && post.content.indexOf(" | ") > 0) { displayName = post.content.split(" | ")[0]; }
-      else if (post.content) { displayName = post.content.substring(0, 30); }
-      article.innerHTML = '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">Like <span>0</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">+ Follow</button><button onclick="goToProfile()">View Profile</button></div>';
+      // 3 Dots sirf apni Post par dikhega
+      let dotsHtml = "";
+      if (myUserId && post.user_id === myUserId) {
+        dotsHtml = '<button class="dots-btn" onclick="toggleDots(this)">⋯</button><div class="dots-menu"><button onclick="editPost(\'' + post.id + '\')">✏️ Edit Post</button><button onclick="deletePost(\'' + post.id + '\')">🗑️ Delete Post</button></div>';
+      }
+      article.innerHTML = dotsHtml + '<div class="post-top"><div><strong>' + displayName + '</strong><div class="post-meta">' + (post.created_at ? new Date(post.created_at).toLocaleString() : "") + '</div></div></div>' + '<p class="post-text">' + (post.content || "") + '</p>' + '<div class="post-actions"><button class="like-btn" onclick="toggleLike(this)">Like <span>0</span></button><button class="dislike-btn" onclick="toggleDislike(this)">Dislike</button><button class="follow-btn" data-user-id="' + (post.user_id || "") + '" onclick="toggleFollow(this)">+ Follow</button><button onclick="goToProfile()">View Profile</button></div>';
       feed.appendChild(article);
     });
   } catch (e) { console.log("Feed load skipped"); }
+}
+function toggleDots(btn) {
+  const menu = btn.nextElementSibling;
+  if (menu) menu.style.display = (menu.style.display === "block" ? "none" : "block");
+}
+async function deletePost(postId) {
+  if (!confirm("Delete this post? Backend me record safe rahega, sirf UI se gayab hoga.")) return;
+  const sb = window.pbSupabase;
+  await sb.from("posts").update({ is_deleted: true, deleted_at: new Date().toISOString() }).eq("id", postId);
+  alert("Post Deleted - UI se gayab ho gaya");
+  loadRealPosts();
+}
+function editPost(postId) {
+  const newText = prompt("Edit your Post - Naya text likho:");
+  if (!newText) return;
+  const sb = window.pbSupabase;
+  sb.from("posts").update({ content: newText }).eq("id", postId).then(function(){ alert("Post Updated!"); loadRealPosts(); });
 }
 async function updateHeader() {
   const sb = window.pbSupabase;

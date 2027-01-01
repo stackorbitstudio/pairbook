@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pairbook - Find Your Perfect Pair 💍</title>
+<title>Pairbook - Find Your Perfect Pair</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { overflow-x: hidden !important; width: 100%; }
 body { background: #FFF8F9; font-family: Arial, Helvetica, sans-serif; padding-bottom: 20px; }
-/* HERO */
 .hero { background: linear-gradient(135deg,#FF5C8A,#FF8FAB,#FFC2D4); padding: 28px 16px 22px 16px; text-align: center; color: #fff; }
 .hero .logo { font-family: Georgia, "Times New Roman", serif; font-size: 52px; font-weight: 700; font-style: italic; line-height: 1; }
 .hero .logo span { color: #FFF2CC; font-style: normal; }
@@ -17,7 +16,6 @@ body { background: #FFF8F9; font-family: Arial, Helvetica, sans-serif; padding-b
 .hero p { font-size: 14px; margin-top: 8px; opacity: 0.95; line-height: 1.5; }
 .badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .badges span { background: rgba(255,255,255,0.95); color: #FF5C8A; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; }
-/* LOGIN CARD */
 .wrap { max-width: 460px; margin: -10px auto 0 auto; padding: 0 16px; }
 .card { background: #fff; border-radius: 16px; padding: 22px 20px 18px 20px; box-shadow: 0 6px 22px rgba(255,92,138,0.18); text-align: center; position: relative; z-index: 2; }
 .card h2 { font-size: 20px; color: #3A2A2E; margin-bottom: 14px; }
@@ -29,38 +27,32 @@ body { background: #FFF8F9; font-family: Arial, Helvetica, sans-serif; padding-b
 .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: #999; font-size: 13px; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #eee; }
 .msg { font-size: 14px; margin-top: 10px; min-height: 20px; font-weight: 600; }
-/* COUPLES */
 .section { max-width: 900px; margin: 26px auto 0 auto; padding: 0 16px; }
 .section h2 { text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 24px; color: #3A2A2E; }
 .section > p { text-align: center; color: #65676b; font-size: 14px; margin-top: 6px; line-height: 1.5; }
-.couples { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
-@media (max-width: 600px){ .couples { grid-template-columns: 1fr 1fr; } }
-.couple { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); text-align: center; padding-bottom: 10px; }
-.couple img { width: 100%; height: 110px; object-fit: cover; display: block; }
-.couple b { display: block; font-size: 13px; margin-top: 8px; }
-.couple small { color: #FF5C8A; font-size: 11px; font-weight: 700; }
-/* INFO BOXES */
+.couples { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.couple { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+.couple img { width: 100%; height: 180px; object-fit: cover; display: block; }
 .info { max-width: 900px; margin: 22px auto 0 auto; padding: 0 16px; }
 .info details { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
 .info summary { font-weight: 800; font-size: 15px; cursor: pointer; color: #3A2A2E; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .info summary::after { content: "+"; color: #FF5C8A; font-size: 20px; }
-.info details[open] summary::after { content: "−"; }
+.info details[open] summary::after { content: "-"; }
 .info p, .info li { font-size: 14px; color: #555; line-height: 1.6; margin-top: 8px; }
 .info ul { padding-left: 18px; }
 .contact-box { background: linear-gradient(135deg,#FF5C8A,#FF8FAB); border-radius: 14px; padding: 20px; text-align: center; color: #fff; margin: 18px 16px 0 16px; }
 .contact-box h3 { font-family: Georgia, serif; font-style: italic; font-size: 22px; }
 .contact-box p { font-size: 14px; margin-top: 8px; line-height: 1.6; opacity: 0.95; }
 .contact-box a { display: inline-block; background: #fff; color: #FF5C8A; padding: 10px 20px; border-radius: 20px; font-weight: 800; text-decoration: none; margin-top: 12px; font-size: 14px; }
-.langs { text-align: center; color: #65676b; font-size: 14px; margin-top: 20px; line-height: 1.8; }
-.footer { text-align: center; color: #999; font-size: 13px; margin-top: 6px; }
+.footer { text-align: center; color: #999; font-size: 13px; margin-top: 18px; }
 </style>
 </head>
 <body>
 <div class="hero">
 <div class="logo">Pair<span>book</span> 💍</div>
 <h1>Where Every Love Story Begins</h1>
-<p>Connect hearts around the world. 100% Free.<br>For every religion, every culture, every heart.</p>
-<div class="badges"><span>💖 100% Free</span><span>🌍 All Countries</span><span>🙏 All Religions</span><span>🔒 Safe & Private</span></div>
+<p>Connect hearts around the world. 100% Free.<br>For every faith, every culture, every heart.</p>
+<div class="badges"><span>100% Free</span><span>Safe & Private</span><span>Real People</span></div>
 </div>
 <div class="wrap">
 <div class="card">
@@ -75,49 +67,47 @@ body { background: #FFF8F9; font-family: Arial, Helvetica, sans-serif; padding-b
 <input type="password" id="signupPassword" placeholder="Password for Signup" style="display:none;">
 <button class="signup-btn" onclick="showSignup()">Create New Account</button>
 <button class="login-btn" id="createBtn" style="display:none;" onclick="doSignup()">Sign Up</button>
-<p style="margin-top:14px; font-size:12px; color:#888;">By continuing, you agree to Privacy Policy and Terms below.</p>
+<p style="margin-top:14px; font-size:12px; color:#888;">By continuing, you agree to the Privacy Policy and Terms below.</p>
 </div>
 </div>
 <div class="section">
-<h2>Love Has No Borders 💖</h2>
-<p>Pakistani • Hindustani • Arabi • Turki • Afreeqi • English - Har Dulha-Dulhan Ki Kahani Yahan Se Shuru Hoti Hai</p>
+<h2>Love Has No Borders</h2>
+<p>Every love story starts here.</p>
 <div class="couples">
-<div class="couple"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&q=80" alt="Pakistani Couple"><b>Pakistani Couple</b><small>🇵🇰 Lahore • Karachi</small></div>
-<div class="couple"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=400&q=80" alt="Indian Couple"><b>Hindustani Couple</b><small>🇮🇳 Delhi • Mumbai</small></div>
-<div class="couple"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" alt="English Couple"><b>English Couple</b><small>🇬🇧 London • USA</small></div>
-<div class="couple"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&q=80" alt="Arab Couple"><b>Arabi Couple</b><small>🇦🇪 Dubai • Riyadh</small></div>
-<div class="couple"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=400&q=80" alt="Turkish Couple"><b>Turki Couple</b><small>🇹🇷 Istanbul • Ankara</small></div>
-<div class="couple"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&q=80" alt="African Couple"><b>Afreeqi Couple</b><small>🌍 Nigeria • Kenya</small></div>
+<div class="couple"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Couple"></div>
+<div class="couple"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80" alt="Couple"></div>
+<div class="couple"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80" alt="Couple"></div>
+<div class="couple"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600&q=80" alt="Couple"></div>
+<div class="couple"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80" alt="Couple"></div>
+<div class="couple"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80" alt="Couple"></div>
 </div>
 </div>
 <div class="info">
 <details open>
-<summary>💖 About Us - Pairbook Kya Hai?</summary>
-<p><b>Pairbook</b> ek 100% Free rishta / marriage / friendship platform hai. Yahan log apni profile banate hain, apne baare me likhte hain, photos share karte hain aur apne jaisa jeevan-saathi dhoondte hain.</p>
-<p>Humara mission simple hai: <b>Har dil ko uska sahi Pair milna chahiye</b> - chahe wo Pakistan se ho, India se, Arab se, Turkey se, Africa se ya England se. Har mazhab - Muslim, Hindu, Christian, Sikh - sab ke liye izzat ke saath jagah hai.</p>
-<ul><li>✅ 100% Free - Koi paisa nahi</li><li>✅ Safe - Fake profiles ko report karo</li><li>✅ Private - Tumhari info sirf tumhari marzi se dikhegi</li></ul>
+<summary>About Us</summary>
+<p><b>Pairbook</b> is a 100% free platform to meet people, make friends, and find a life partner. Create your profile, share your story and photos, and connect with people who share your values.</p>
+<p>Our mission is simple: <b>Every heart deserves its perfect pair</b> - with respect for every faith and every culture.</p>
+<ul><li>100% Free - No hidden charges</li><li>Safe - Report fake profiles anytime</li><li>Private - Your information is shown only as you choose</li></ul>
 </details>
 <details>
-<summary>📜 Terms of Service</summary>
-<p>1. Tum 18 saal se upar hone chahiye.<br>2. Apni asli photo aur asli info use karo. Fake profile banane par account delete ho jayega.<br>3. Kisi ko gali, dhamki ya gandi photo bhejna mana hai.<br>4. Kisi ki photo ya info ko bina ijazat copy mat karo.<br>5. Pairbook kisi bhi ghalat istemal par account band kar sakta hai.</p>
+<summary>Terms of Service</summary>
+<p>1. You must be 18 years or older.<br>2. Use your real photo and real information. Fake profiles will be deleted.<br>3. Abusive language, threats, or inappropriate photos are not allowed.<br>4. Do not copy anyone's photos or information without permission.<br>5. Pairbook may close any account that misuses the platform.</p>
 </details>
 <details>
-<summary>🔒 Privacy Policy</summary>
-<p>1. Tumhara password hum kabhi nahi dekhte - wo safe tareeqe se save hota hai.<br>2. Tumhara email kisi aur ko nahi dikhaya jayega.<br>3. Tum jo post public karte ho wo sab ko nazar aayega. Jo private rakhna hai use post mat karo.<br>4. Tum kabhi bhi apna account delete kar sakte ho.<br>5. Hum tumhari info kisi company ko nahi bechte.</p>
+<summary>Privacy Policy</summary>
+<p>1. Your password is never visible to us - it is stored securely.<br>2. Your email is never shown to other users.<br>3. What you post as public will be visible to everyone. Keep private things private.<br>4. You can delete your account at any time.<br>5. We never sell your information to any company.</p>
 </details>
 <details>
-<summary>❓ Help / FAQs</summary>
-<p><b>Account kaise banayein?</b> Upar Create New Account dabao, naam-email-password likho, Sign Up dabao.<br><b>Password bhool gaye?</b> Login page par apna email likh kar hum se Contact karo.<br><b>Photo upload nahi ho rahi?</b> Photo ka size chhota karo aur dobara try karo.<br><b>Kisi ko Block kaise karein?</b> Uske profile par jao aur Report / Block select karo.</p>
+<summary>Help / FAQs</summary>
+<p><b>How do I create an account?</b> Tap Create New Account above, enter your name, email and password, then tap Sign Up.<br><b>I forgot my password.</b> Enter your email above and contact us through the box below.<br><b>My photo is not uploading.</b> Please use a smaller photo and try again.<br><b>How do I block someone?</b> Open their profile and choose Report / Block.</p>
 </details>
 </div>
 <div class="contact-box">
-<h3>Contact Us 💌</h3>
-<p>Koi sawal? Koi shikayat? Koi suggestion?<br>Hum se rabta karo - Hum 24 ghante me jawab denge.</p>
-<a href="mailto:support@pairbook.app">📧 support@pairbook.app</a>
-<p style="font-size:12px; margin-top:10px;">Karachi • Dubai • London • Istanbul</p>
+<h3>Contact Us</h3>
+<p>Any question? Any complaint? Any suggestion?<br>Contact us - We will reply within 24 hours.</p>
+<a href="mailto:support@pairbook.app">support@pairbook.app</a>
 </div>
-<div class="langs">English • Urdu • Arabic • Hindi • Bengali • Turkish • +</div>
-<div class="footer"><b>Pairbook</b> © 2026 • 100% Free • Made with 💖 for every heart</div>
+<div class="footer"><b>Pairbook</b> © 2026 • 100% Free • Made with love for every heart</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script>

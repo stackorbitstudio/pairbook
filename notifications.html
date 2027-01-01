@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pairbook - Notifications</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden !important; width: 100%; }
+body { background: #FFF8F9; padding-bottom: 70px; }
+.header { background: #FF8FAB !important; padding: 10px 12px !important; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; }
+.header .logo { color: #fff !important; font-family: Georgia, serif; font-size: 30px; font-weight: 700; font-style: italic; cursor: pointer; white-space: nowrap; }
+.header .logo span { color: #FFF2CC; font-style: normal; }
+.header h2 { color: #fff; font-size: 18px; }
+.wrap { max-width: 600px; margin: 0 auto; padding: 12px; width: 100%; }
+.noti { background: #fff; border-radius: 14px; padding: 14px; margin-top: 10px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 1px 3px rgba(0,0,0,0.08); cursor: pointer; }
+.noti.unread { border-left: 4px solid #FF5C8A; background: #FFFBFC; }
+.noti .av { width: 46px; height: 46px; min-width: 46px; border-radius: 50%; background: #FFD6E0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.noti b { font-size: 15px; }
+.noti p { font-size: 14px; color: #555; line-height: 1.5; margin-top: 2px; }
+.noti small { color: #999; font-size: 12px; }
+.noti .dot { width: 9px; height: 9px; background: #FF5C8A; border-radius: 50%; margin-top: 6px; }
+.empty { text-align: center; color: #888; padding: 30px 10px; line-height: 1.6; }
+.clear-btn { width: 100%; padding: 11px; background: #fff; color: #FF5C8A; border: 2px solid #FF8FAB; border-radius: 10px; font-weight: 800; cursor: pointer; margin-top: 12px; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FF8FAB !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
+.bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
+.bottom-bar .center-btn { background: #fff !important; color: #FF5C8A !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; font-weight: 800; }
+</style>
+</head>
+<body>
+<header class="header">
+<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
+<h2>Notifications</h2>
+</header>
+<div class="wrap" id="list"></div>
+<div class="bottom-bar">
+<a href="index.html">🏠<span>Home</span></a>
+<a href="followers.html">👥<span>Followers</span></a>
+<a href="create-post.html" class="center-btn">+</a>
+<a href="messages.html">💬<span>Messages</span></a>
+<a href="profile.html">👤<span>Profile</span></a>
+</div>
+<script>
+const demo = [
+  { icon: "❤️", title: "Someone liked your post", text: "Your post got a new like. Keep sharing your story.", time: "Just now", unread: true },
+  { icon: "👥", title: "New follower", text: "Someone started following you. Say hello!", time: "2 hours ago", unread: true },
+  { icon: "💍", title: "Welcome to Pairbook", text: "Your account is ready. Complete your profile to find your perfect pair.", time: "Yesterday", unread: false }
+];
+document.getElementById("list").innerHTML = demo.map(function(n){
+  return "<div class='noti "+(n.unread?"unread":"")+"' onclick='this.classList.remove(\"unread\"); this.querySelector(\".dot\").style.display=\"none\"'><div class='av'>"+n.icon+"</div><div style='flex:1;'><b>"+n.title+"</b><p>"+n.text+"</p><small>"+n.time+"</small></div>"+(n.unread?"<div class='dot'></div>":"")+"</div>";
+}).join("") + "<button class='clear-btn' onclick='document.getElementById(\"list\").innerHTML=\"<p class=empty>No notifications yet.<br>When someone likes or follows you, it will show here.</p>\"'>Mark All As Read</button>";
+</script>
+</body>
+</html>

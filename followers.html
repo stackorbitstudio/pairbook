@@ -3,135 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PairBook - Followers</title>
+<title>Pairbook - Followers</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-.follow-box {
-  max-width: 600px;
-  margin: 20px auto;
-  background: #fff;
-  border-radius: 10px;
-  padding: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-.tabs {
-  display: flex;
-  border-bottom: 1px solid #e4e6eb;
-  margin-bottom: 12px;
-}
-.tabs button {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  background: none;
-  font-weight: 700;
-  font-size: 15px;
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-}
-.tabs button.active {
-  color: #1877f2;
-  border-bottom: 3px solid #1877f2;
-}
-.user-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid #f0f2f5;
-}
-.user-left { display: flex; align-items: center; gap: 10px; }
-.user-left img { width: 48px; height: 48px; border-radius: 50%; }
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden !important; width: 100%; }
+body { background: #FFF8F9; padding-bottom: 70px; }
+.header { background: #FF8FAB !important; padding: 10px 12px !important; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.header .logo { color: #fff !important; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; font-style: italic; cursor: pointer; white-space: nowrap; }
+.header .logo span { color: #FFF2CC; font-style: normal; }
+.header-actions button { padding: 8px 12px; border: none; background: #fff; color: #FF5C8A; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 13px; }
+.follow-box { max-width: 600px; margin: 12px auto; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.tabs { display: flex; border-bottom: 1px solid #e4e6eb; margin-bottom: 12px; }
+.tabs button { flex: 1; padding: 12px; border: none; background: none; font-weight: 700; font-size: 15px; cursor: pointer; border-bottom: 3px solid transparent; color: #222; }
+.tabs button.active { color: #FF5C8A; border-bottom: 3px solid #FF5C8A; }
+.user-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f2f5; gap: 10px; }
+.user-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.avatar-circle { width: 48px; height: 48px; min-width: 48px; border-radius: 50%; background: #FFD6E0; color: #FF5C8A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
 .user-left small { color: #65676b; display: block; }
-.user-row button {
-  padding: 7px 14px;
-  border: none;
-  border-radius: 6px;
-  background: #1877f2;
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-}
-.user-row button.following {
-  background: #e4e6eb;
-  color: #000;
-}
+.user-left strong { word-break: break-word; }
+.user-row button { padding: 8px 14px; border: none; border-radius: 20px; background: #FF5C8A; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.user-row button.following { background: #FFE8EE; color: #FF5C8A; }
+.empty { text-align: center; color: #888; padding: 24px 0; font-size: 15px; line-height: 1.5; }
+.footer { text-align: center; color: #888; font-size: 13px; margin-top: 16px; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FF8FAB !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
+.bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
+.bottom-bar .center-btn { background: #fff !important; color: #FF5C8A !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; font-weight: 800; }
 </style>
 </head>
 <body>
-
 <header class="header">
-  <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
-  <div class="header-actions">
-    <button onclick="window.location.href='index.html'">Back to For You</button>
-  </div>
+<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
+<div class="header-actions"><button onclick="window.location.href='index.html'">Back to For You</button></div>
 </header>
-
 <div class="follow-box">
-  <h2>My Connections</h2>
-
-  <div class="tabs">
-    <button id="tabFollowers" class="active" onclick="showTab('followers')">Followers (1.2K)</button>
-    <button id="tabFollowing" onclick="showTab('following')">Following (340)</button>
-  </div>
-
-  <!-- FOLLOWERS LIST -->
-  <div id="followersList">
-    <div class="user-row">
-      <div class="user-left">
-        <img src="https://via.placeholder.com/48" alt="User">
-        <div><strong>Ali Raza</strong><small>Karachi • 2 mutual</small></div>
-      </div>
-      <button onclick="toggleFollow(this)">+ Follow Back</button>
-    </div>
-    <div class="user-row">
-      <div class="user-left">
-        <img src="https://via.placeholder.com/48" alt="User">
-        <div><strong>Maryam Khan</strong><small>Dubai • 5 mutual</small></div>
-      </div>
-      <button onclick="toggleFollow(this)">+ Follow Back</button>
-    </div>
-    <div class="user-row">
-      <div class="user-left">
-        <img src="https://via.placeholder.com/48" alt="User">
-        <div><strong>Usman Ali</strong><small>London • 1 mutual</small></div>
-      </div>
-      <button onclick="toggleFollow(this)">+ Follow Back</button>
-    </div>
-  </div>
-
-  <!-- FOLLOWING LIST - HIDDEN BY DEFAULT -->
-  <div id="followingList" style="display:none;">
-    <div class="user-row">
-      <div class="user-left">
-        <img src="https://via.placeholder.com/48" alt="User">
-        <div><strong>Sarah Ahmed</strong><small>London • Following</small></div>
-      </div>
-      <button class="following" onclick="toggleFollow(this)">Following ✓</button>
-    </div>
-    <div class="user-row">
-      <div class="user-left">
-        <img src="https://via.placeholder.com/48" alt="User">
-        <div><strong>Fatima Noor</strong><small>Dubai • Following</small></div>
-      </div>
-      <button class="following" onclick="toggleFollow(this)">Following ✓</button>
-    </div>
-    <div class="user-row">
-      <div class="user-left">
-        <img src="https://via.placeholder.com/48" alt="User">
-        <div><strong>Ahmed Khan</strong><small>Karachi • Following</small></div>
-      </div>
-      <button class="following" onclick="toggleFollow(this)">Following ✓</button>
-    </div>
-  </div>
-
+<h2>My Connections</h2>
+<div class="tabs">
+<button id="tabFollowers" class="active" onclick="showTab('followers')">Followers (0)</button>
+<button id="tabFollowing" onclick="showTab('following')">Following (0)</button>
 </div>
-
-<footer class="footer">
-  <div>PairBook © 2026 • 100% Free</div>
-</footer>
-
-<script src="js/main.js"></script>
+<div id="followersList">
+<p class="empty">No followers yet.<br>Share your profile to get followers 💍</p>
+</div>
+<div id="followingList" style="display:none;">
+<p class="empty">You are not following anyone yet.<br>Go to Home and Follow people you like.</p>
+</div>
+</div>
+<div class="footer"><b>Pairbook</b> © 2026 • 100% Free</div>
+<div class="bottom-bar">
+<a href="index.html">🏠<span>Home</span></a>
+<a href="followers.html">👥<span>Followers</span></a>
+<a href="create-post.html" class="center-btn">+</a>
+<a href="#">💬<span>Messages</span></a>
+<a href="profile.html">👤<span>Profile</span></a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
 <script>
 function showTab(tab) {
   document.getElementById("tabFollowers").classList.remove("active");
@@ -146,8 +74,10 @@ function showTab(tab) {
     document.getElementById("followingList").style.display = "block";
   }
 }
+function toggleFollow(btn){
+  if(btn.classList.contains("following")){ btn.classList.remove("following"); btn.textContent = "+ Follow Back"; }
+  else { btn.classList.add("following"); btn.textContent = "Following ✓"; }
+}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
 </body>
 </html>

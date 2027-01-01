@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pairbook - Messages</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden !important; width: 100%; }
+body { background: #FFF8F9; padding-bottom: 70px; }
+.header { background: #FF8FAB !important; padding: 10px 12px !important; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; }
+.header .logo { color: #fff !important; font-family: Georgia, serif; font-size: 30px; font-weight: 700; font-style: italic; cursor: pointer; white-space: nowrap; }
+.header .logo span { color: #FFF2CC; font-style: normal; }
+.header h2 { color: #fff; font-size: 18px; }
+.wrap { max-width: 600px; margin: 0 auto; padding: 12px; width: 100%; }
+.search { background: #fff; border-radius: 20px; padding: 10px 14px; display: flex; gap: 8px; }
+.search input { border: none; outline: none; width: 100%; font-size: 14px; }
+.chat-row { background: #fff; border-radius: 14px; padding: 12px; margin-top: 10px; display: flex; gap: 12px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); cursor: pointer; }
+.chat-row .av { width: 48px; height: 48px; min-width: 48px; border-radius: 50%; background: #FFD6E0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.chat-row b { font-size: 15px; }
+.chat-row p { font-size: 13px; color: #888; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.chat-row small { color: #999; font-size: 11px; margin-left: auto; }
+.chat-box { display: none; background: #fff; border-radius: 14px; padding: 14px; margin-top: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.chat-box h3 { font-size: 16px; margin-bottom: 10px; }
+.msg-in { background: #F0F2F5; padding: 9px 12px; border-radius: 14px 14px 14px 4px; display: inline-block; max-width: 85%; font-size: 14px; margin: 4px 0; }
+.msg-out { background: #FF5C8A; color: #fff; padding: 9px 12px; border-radius: 14px 14px 4px 14px; display: inline-block; max-width: 85%; font-size: 14px; margin: 4px 0; float: right; clear: both; }
+.chat-input { display: flex; gap: 8px; margin-top: 12px; clear: both; }
+.chat-input input { flex: 1; padding: 11px 12px; border: 1px solid #E8D9DD; border-radius: 20px; outline: none; }
+.chat-input button { background: #FF5C8A; color: #fff; border: none; padding: 0 16px; border-radius: 20px; font-weight: 800; cursor: pointer; }
+.empty { text-align: center; color: #888; padding: 30px 10px; line-height: 1.6; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FF8FAB !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
+.bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
+.bottom-bar .center-btn { background: #fff !important; color: #FF5C8A !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; font-weight: 800; }
+</style>
+</head>
+<body>
+<header class="header">
+<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
+<h2>Messages</h2>
+</header>
+<div class="wrap">
+<div class="search">🔍 <input placeholder="Search messages..."></div>
+<div id="chatList"></div>
+<div class="chat-box" id="chatBox">
+<h3 id="chatName">Chat</h3>
+<div id="chatMsgs"><div class="msg-in">Hello! Nice to meet you on Pairbook 💍</div><div style="clear:both;"></div></div>
+<div class="chat-input"><input id="chatInput" placeholder="Type a message..."><button onclick="sendMsg()">Send</button></div>
+<p style="font-size:12px; color:#999; margin-top:8px;">This is a demo chat. Real chat with Supabase will be connected next.</p>
+</div>
+</div>
+<div class="bottom-bar">
+<a href="index.html">🏠<span>Home</span></a>
+<a href="followers.html">👥<span>Followers</span></a>
+<a href="create-post.html" class="center-btn">+</a>
+<a href="messages.html">💬<span>Messages</span></a>
+<a href="profile.html">👤<span>Profile</span></a>
+</div>
+<script>
+const chats = [
+  { name: "Pairbook Team", last: "Welcome to Pairbook! Complete your profile.", time: "Now", icon: "💍" },
+  { name: "New Match", last: "Hello! I liked your profile.", time: "2h", icon: "💖" }
+];
+document.getElementById("chatList").innerHTML = chats.map(function(c, i){
+  return "<div class='chat-row' onclick='openChat(\""+c.name+"\")'><div class='av'>"+c.icon+"</div><div><b>"+c.name+"</b><p>"+c.last+"</p></div><small>"+c.time+"</small></div>";
+}).join("");
+function openChat(name){
+  document.getElementById("chatBox").style.display = "block";
+  document.getElementById("chatName").textContent = name;
+  document.getElementById("chatBox").scrollIntoView({ behavior: "smooth" });
+}
+function sendMsg(){
+  const inp = document.getElementById("chatInput");
+  if(!inp.value.trim()) return;
+  const d = document.createElement("div");
+  d.className = "msg-out"; d.textContent = inp.value;
+  document.getElementById("chatMsgs").appendChild(d);
+  const cl = document.createElement("div"); cl.style.clear = "both";
+  document.getElementById("chatMsgs").appendChild(cl);
+  inp.value = "";
+}
+</script>
+</body>
+</html>

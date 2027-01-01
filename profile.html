@@ -3,184 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PairBook - My Profile</title>
+<title>Pairbook - Profile</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-.top-menu-btn { font-size: 26px; background: none; border: none; cursor: pointer; padding: 6px 10px; }
-.top-menu { display: none; position: absolute; top: 60px; right: 12px; background: #fff; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; min-width: 200px; padding: 6px; }
-.top-menu button, .top-menu a { display: block; width: 100%; padding: 11px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: none; color: #111; }
-.top-menu button:hover, .top-menu a:hover { background: #f0f2f5; border-radius: 8px; }
-.header { position: relative; }
-.profile-head { background: #fff; max-width: 700px; margin: 20px auto; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-.cover { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; background: #e4e6eb; }
-.profile-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-top: -60px; border: 4px solid #fff; background: #ddd; }
-.stats { display: flex; justify-content: center; gap: 24px; margin: 14px 0; }
-.stats strong { display: block; font-size: 18px; }
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden !important; width: 100%; max-width: 100%; }
+body { background: #FFF8F9; color: #2B2B2B; padding-bottom: 70px; }
+.header { background: #FF8FAB !important; position: relative; padding: 10px 12px !important; display: flex; align-items: center; gap: 8px; }
+.header .logo { color: #fff !important; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; font-style: italic; letter-spacing: 0.5px; cursor: pointer; white-space: nowrap; }
+.header .logo span { color: #FFF2CC; font-style: normal; }
+.top-menu-btn { width: 38px; height: 38px; min-width: 38px; font-size: 18px; background: #fff; color: #FF5C8A; border: none; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.top-menu { display: none; position: absolute; top: 60px; right: 8px; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; width: 170px; padding: 4px; }
+.top-menu button, .top-menu a { display: block; width: 100%; padding: 10px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; color: #222; white-space: nowrap; }
+.wrap { max-width: 600px; margin: 0 auto; padding: 12px; width: 100%; }
+.profile-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; padding-bottom: 16px; }
+.cover { width: 100%; height: 160px; object-fit: cover; display: block; background: #FFD6E0; }
+.avatar-wrap { margin-top: -55px; position: relative; }
+.avatar { width: 110px; height: 110px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; background: #eee; }
+.change-photo { display: inline-block; margin-top: 8px; padding: 6px 12px; background: #f0f2f5; border: none; border-radius: 20px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.profile-card h2 { font-size: 22px; margin-top: 6px; }
+.profile-card .sub { color: #65676b; font-size: 14px; word-break: break-all; }
+.stats { display: flex; justify-content: center; gap: 28px; margin: 14px 0; }
+.stats div { text-align: center; }
+.stats b { display: block; font-size: 18px; }
 .stats span { color: #65676b; font-size: 13px; }
-.profile-actions button { padding: 9px 18px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; margin: 4px; }
-.btn-edit { background: #1877f2; color: #fff; }
-.btn-msg { background: #e4e6eb; }
-.btn-logout { background: #ffebe8; color: #d00; }
-.info-box { background: #fff; max-width: 700px; margin: 12px auto; padding: 16px; border-radius: 10px; }
-.info-box p { margin: 8px 0; color: #333; }
-.info-box input, .info-box select { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #ddd; border-radius: 8px; }
-.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #ddd; z-index: 100; }
-.bottom-bar a { text-decoration: none; font-size: 22px; color: #65676b; text-align: center; flex: 1; }
-.bottom-bar a.active { color: #1877f2; }
-.bottom-bar .center-btn { background: #1877f2; color: #fff !important; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; margin-top: -22px; font-size: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-body { padding-bottom: 70px; }
-.small-btn { font-size: 12px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; background: #f0f2f5; cursor: pointer; font-weight: 600; }
-.settings-panel { display: none; background: #fff; max-width: 700px; margin: 12px auto; padding: 16px; border-radius: 10px; }
-.settings-panel select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 6px; }
+.actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 0 10px; }
+.actions button { padding: 9px 18px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.btn-edit { background: #FF5C8A; color: #fff; }
+.btn-set { background: #f0f2f5; color: #222; }
+.btn-out { background: #FFE8EE; color: #D92D20; }
+.box { background: #fff; border-radius: 12px; padding: 16px; margin-top: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); width: 100%; overflow: hidden; }
+.box h3 { margin-bottom: 8px; }
+.box p { color: #333; font-size: 15px; line-height: 1.5; word-break: break-word; overflow-wrap: anywhere; }
+.post-card { background: #fff; border-radius: 12px; padding: 14px; margin-top: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); width: 100%; overflow: hidden; }
+.post-card p { font-size: 15px; line-height: 1.5; word-break: break-word; overflow-wrap: anywhere; white-space: pre-wrap; }
+.post-card img { width: 100%; border-radius: 10px; margin-top: 10px; display: block; }
+.post-card small { color: #999; font-size: 12px; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FF8FAB !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
+.bottom-bar a.active { color: #fff; }
+.bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
+.bottom-bar .center-btn { background: #fff !important; color: #FF5C8A !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; margin-top: 0; font-weight: 800; }
 </style>
 </head>
 <body>
 <header class="header">
-<div class="logo" onclick="window.location.href='index.html'">PairBook</div>
-<div class="header-actions">
+<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
+<div style="flex:1;"></div>
 <button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
 <div class="top-menu" id="topMenu">
 <a href="index.html">Home</a>
-<a href="create-post.html">Create Post</a>
-<button onclick="toggleSettingsPanel()">Settings</button>
+<a href="profile.html">My Profile</a>
 <button onclick="doLogout()">Logout</button>
 </div>
-</div>
 </header>
-<div class="settings-panel" id="settingsPanel">
-<h3>Settings</h3>
-<label>Language</label>
-<select id="langSelect" onchange="saveLanguage(this.value)">
-<option value="en">English</option>
-<option value="ur">Urdu</option>
-<option value="ar">Arabic</option>
-<option value="hi">Hindi</option>
-<option value="bn">Bengali</option>
-</select>
-<p style="margin-top:12px;"><a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Help</a></p>
-<button onclick="doLogout()" style="width:100%; padding:10px; background:#ffebe8; color:#d00; border:none; border-radius:8px; font-weight:700; cursor:pointer; margin-top:8px;">Logout</button>
-</div>
-<div class="profile-head">
-<img id="coverImg" src="https://via.placeholder.com/700x160" class="cover" alt="Cover">
-<br><button class="small-btn" onclick="document.getElementById('coverInput').click()">Change Cover Photo</button>
-<input type="file" id="coverInput" accept="image/*" style="display:none;" onchange="changePhoto('coverImg', this)">
-<br>
-<img id="profileImg" src="https://via.placeholder.com/120" class="profile-pic" alt="Profile">
-<br><button class="small-btn" onclick="document.getElementById('profileInput').click()">Change Profile Photo</button>
-<input type="file" id="profileInput" accept="image/*" style="display:none;" onchange="changePhoto('profileImg', this)">
-<h2 id="profileName">Loading...</h2>
-<p id="profileSub" style="color:#65676b;">My Profile</p>
-<p id="myEmail" style="color:#65676b; font-size:13px;"></p>
+<div class="wrap">
+<div class="profile-card">
+<img class="cover" id="coverImg" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" alt="Cover">
+<div class="avatar-wrap"><img class="avatar" id="avatarImg" src="https://via.placeholder.com/110" alt="Profile"></div>
+<div><button class="change-photo" onclick="document.getElementById('avatarFile').click()">Change Profile Photo</button><input type="file" id="avatarFile" accept="image/*" style="display:none;" onchange="changeAvatar(this)"></div>
+<h2 id="userName">Pairbook User</h2>
+<p class="sub" id="userEmail"></p>
+<p class="sub">Pairbook Member</p>
 <div class="stats">
-<div><strong id="followersCount">0</strong><span>Followers</span></div>
-<div><strong id="followingCount">0</strong><span>Following</span></div>
-<div><strong id="likesCount">0</strong><span>Likes</span></div>
+<div><b id="followersCount">0</b><span>Followers</span></div>
+<div><b id="followingCount">0</b><span>Following</span></div>
+<div><b id="likesCount">0</b><span>Likes</span></div>
 </div>
-<div class="profile-actions">
-<button class="btn-edit" onclick="toggleEdit()">Edit Profile</button>
-<button class="btn-msg" onclick="toggleSettingsPanel()">Settings</button>
-<button class="btn-logout" onclick="doLogout()">Logout</button>
+<div class="actions">
+<button class="btn-edit" onclick="editProfile()">Edit Profile</button>
+<button class="btn-set" onclick="window.location.href='index.html'">Settings</button>
+<button class="btn-out" onclick="doLogout()">Logout</button>
 </div>
 </div>
-<div class="info-box" id="editBox" style="display:none;">
-<h3>Edit My Profile</h3>
-<label>Full Name</label>
-<input type="text" id="editName" placeholder="Your Name">
-<label>City</label>
-<input type="text" id="editCity" placeholder="City">
-<label>Country</label>
-<input type="text" id="editCountry" placeholder="Country">
-<label>About</label>
-<input type="text" id="editAbout" placeholder="About yourself">
-<button class="btn-edit" style="width:100%; padding:11px; border:none; border-radius:8px; font-weight:700; cursor:pointer;" onclick="saveProfile()">Save Profile</button>
-</div>
-<div class="info-box">
-<h3>About</h3>
-<p id="aboutText">Loading...</p>
-</div>
-<div class="info-box">
-<h3>My Timeline</h3>
-<div id="timelineList"><p>Loading posts...</p></div>
+<div class="box"><h3>About</h3><p id="aboutText">No about yet. Tap Edit Profile to add your About.</p></div>
+<div class="box"><h3>My Timeline</h3><div id="myPosts"></div></div>
 </div>
 <div class="bottom-bar">
-<a href="index.html">🏠<br><span style="font-size:11px;">Home</span></a>
+<a href="index.html">🏠<span>Home</span></a>
+<a href="followers.html">👥<span>Followers</span></a>
 <a href="create-post.html" class="center-btn">+</a>
-<a href="profile.html" class="active">👤<br><span style="font-size:11px;">Profile</span></a>
+<a href="#">💬<span>Messages</span></a>
+<a href="profile.html" class="active">👤<span>Profile</span></a>
 </div>
-<footer class="footer"><div>PairBook © 2026 • Privacy • Terms • Help • 100% Free</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
-<script src="js/main.js"></script>
 <script>
-let myId = null;
 function toggleTopMenu(){ const m=document.getElementById("topMenu"); m.style.display=(m.style.display==="block"?"none":"block"); }
-function toggleSettingsPanel(){ const m=document.getElementById("topMenu"); if(m) m.style.display="none"; const p=document.getElementById("settingsPanel"); p.style.display=(p.style.display==="block"?"none":"block"); }
-function saveLanguage(v){ localStorage.setItem("pb_lang", v); alert("Language Saved: " + v); }
 async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
-function toggleEdit(){ const b=document.getElementById("editBox"); b.style.display=(b.style.display==="none"?"block":"none"); }
-function changePhoto(imgId, input){
-  if(!input.files || !input.files[0]) return;
-  const reader = new FileReader();
-  reader.onload = function(e){ document.getElementById(imgId).src = e.target.result; localStorage.setItem("pb_" + imgId, e.target.result); };
-  reader.readAsDataURL(input.files[0]);
+function editProfile(){ const name = prompt("Enter your name:", document.getElementById("userName").textContent); if(name) document.getElementById("userName").textContent = name; const about = prompt("Enter About:", document.getElementById("aboutText").textContent); if(about) document.getElementById("aboutText").textContent = about; }
+function changeAvatar(input){ if(!input.files || !input.files[0]) return; const r = new FileReader(); r.onload = function(e){ document.getElementById("avatarImg").src = e.target.result; }; r.readAsDataURL(input.files[0]); }
+function cleanContent(text){
+  if(!text) return { text: "", photo: "" };
+  let photo = "";
+  const m = text.match(/https?:\/\/[^\s|]+/);
+  if(m) photo = m[0];
+  // PhotoURL wala lamba link text se hata do - sirf tasveer dikhegi
+  let clean = text.replace(/\| PhotoURL:.*/gi, "").replace(/https?:\/\/[^\s|]+/gi, "").trim();
+  return { text: clean, photo: photo };
 }
 async function loadProfile(){
   const sb = window.pbSupabase;
   if(!sb) return;
-  const { data: userData } = await sb.auth.getUser();
-  if(!userData || !userData.user){ document.getElementById("profileName").textContent="Please Login First"; return; }
-  myId = userData.user.id;
-  document.getElementById("myEmail").textContent = userData.user.email || "";
-  if(localStorage.getItem("pb_coverImg")) document.getElementById("coverImg").src = localStorage.getItem("pb_coverImg");
-  if(localStorage.getItem("pb_profileImg")) document.getElementById("profileImg").src = localStorage.getItem("pb_profileImg");
-  const { data: prof } = await sb.from("profiles").select("*").eq("id", myId).eq("is_deleted", false).maybeSingle();
-  let myName = "PairBook User";
-  let myAbout = "No about yet. Tap Edit Profile to add your About.";
-  let myCity = "", myCountry = "";
-  if(prof){
-    if(prof.full_name) myName = prof.full_name;
-    if(prof.bio) myAbout = prof.bio;
-    if(prof.city) myCity = prof.city;
-    if(prof.country) myCountry = prof.country;
-  }
-  if(localStorage.getItem("pb_my_name")) myName = localStorage.getItem("pb_my_name");
-  if(localStorage.getItem("pb_my_about")) myAbout = localStorage.getItem("pb_my_about");
-  if(localStorage.getItem("pb_my_city")) myCity = localStorage.getItem("pb_my_city");
-  if(localStorage.getItem("pb_my_country")) myCountry = localStorage.getItem("pb_my_country");
-  document.getElementById("profileName").textContent = myName;
-  document.getElementById("profileSub").textContent = (myCity ? myCity + " • " : "") + (myCountry ? myCountry : "PairBook Member");
-  document.getElementById("aboutText").textContent = myAbout;
-  document.getElementById("editName").value = myName === "PairBook User" ? "" : myName;
-  document.getElementById("editCity").value = myCity;
-  document.getElementById("editCountry").value = myCountry;
-  document.getElementById("editAbout").value = myAbout === "No about yet. Tap Edit Profile to add your About." ? "" : myAbout;
-  const { count: followers } = await sb.from("follows").select("*", { count: "exact", head: true }).eq("following_id", myId).eq("is_deleted", false);
-  const { count: following } = await sb.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", myId).eq("is_deleted", false);
-  document.getElementById("followersCount").textContent = followers || 0;
-  document.getElementById("followingCount").textContent = following || 0;
-  const { data: myPosts } = await sb.from("posts").select("*").eq("user_id", myId).eq("is_deleted", false).order("created_at", { ascending: false });
-  document.getElementById("likesCount").textContent = myPosts ? myPosts.length : 0;
-  const tl = document.getElementById("timelineList");
-  if(!myPosts || myPosts.length === 0){ tl.innerHTML = "<p>No posts yet.</p>"; }
-  else { tl.innerHTML=""; myPosts.forEach(function(p){ const div=document.createElement("p"); div.textContent="• " + p.content + " - " + new Date(p.created_at).toLocaleString(); tl.appendChild(div); }); }
-  const sel = document.getElementById("langSelect"); if(sel) sel.value = localStorage.getItem("pb_lang") || "en";
-}
-async function saveProfile(){
-  const name = document.getElementById("editName").value.trim();
-  const city = document.getElementById("editCity").value.trim();
-  const country = document.getElementById("editCountry").value.trim();
-  const about = document.getElementById("editAbout").value.trim();
-  if(!name){ alert("Enter your Name"); return; }
-  localStorage.setItem("pb_my_name", name);
-  localStorage.setItem("pb_my_city", city);
-  localStorage.setItem("pb_my_country", country);
-  localStorage.setItem("pb_my_about", about);
-  const sb = window.pbSupabase;
-  if(sb && myId){
-    await sb.from("profiles").upsert({ id: myId, full_name: name, city: city, country: country, bio: about, is_deleted: false });
-  }
-  alert("Profile Saved!");
-  loadProfile();
+  const { data: u } = await sb.auth.getUser();
+  if(!u || !u.user){ window.location.href = "login.html"; return; }
+  document.getElementById("userEmail").textContent = u.user.email || "";
+  const metaName = u.user.user_metadata && u.user.user_metadata.full_name;
+  if(metaName) document.getElementById("userName").textContent = metaName;
+  const { data: posts } = await sb.from("posts").select("*").eq("user_id", u.user.id).eq("is_deleted", false).order("created_at", { ascending: false });
+  const box = document.getElementById("myPosts");
+  if(!posts || posts.length === 0){ box.innerHTML = "<p style='color:#888;'>No posts yet.</p>"; return; }
+  box.innerHTML = posts.map(function(p){
+    const c = cleanContent(p.content || "");
+    return "<div class='post-card'><p>" + c.text.replace(/</g,"&lt;") + "</p>" + (c.photo ? "<img src='" + c.photo + "' alt='Post photo'>" : "") + "<br><small>" + new Date(p.created_at).toLocaleString() + "</small></div>";
+  }).join("");
 }
 loadProfile();
 </script>

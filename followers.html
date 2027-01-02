@@ -25,17 +25,17 @@ body { background: #FFF8F9; padding-bottom: 70px; }
 .user-row button { padding: 8px 14px; border: none; border-radius: 20px; background: #FF5C8A; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .user-row button.following { background: #FFE8EE; color: #FF5C8A; }
 .empty { text-align: center; color: #888; padding: 24px 0; font-size: 15px; line-height: 1.5; }
-.footer { text-align: center; color: #888; font-size: 13px; margin-top: 16px; }
 .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FF8FAB !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; z-index: 100; }
 .bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
+.bottom-bar a.active { color: #fff; }
 .bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
 .bottom-bar .center-btn { background: #fff !important; color: #FF5C8A !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; font-weight: 800; }
 </style>
 </head>
 <body>
 <header class="header">
-<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
-<div class="header-actions"><button onclick="window.location.href='index.html'">Back to For You</button></div>
+<div class="logo" onclick="window.location.href='home.html'">Pair<span>book</span> 💍</div>
+<div class="header-actions"><button onclick="window.location.href='home.html'">Back to For You</button></div>
 </header>
 <div class="follow-box">
 <h2>My Connections</h2>
@@ -50,12 +50,11 @@ body { background: #FFF8F9; padding-bottom: 70px; }
 <p class="empty">You are not following anyone yet.<br>Go to Home and Follow people you like.</p>
 </div>
 </div>
-<div class="footer"><b>Pairbook</b> © 2026 • 100% Free</div>
 <div class="bottom-bar">
-<a href="index.html">🏠<span>Home</span></a>
-<a href="followers.html">👥<span>Followers</span></a>
+<a href="home.html">🏠<span>Home</span></a>
+<a href="followers.html" class="active">👥<span>Followers</span></a>
 <a href="create-post.html" class="center-btn">+</a>
-<a href="#">💬<span>Messages</span></a>
+<a href="messages.html">💬<span>Messages</span></a>
 <a href="profile.html">👤<span>Profile</span></a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

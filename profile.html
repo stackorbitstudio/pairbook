@@ -17,9 +17,9 @@ body { background: #FFF8F9; color: #2B2B2B; padding-bottom: 70px; }
 .top-menu button, .top-menu a { display: block; width: 100%; padding: 10px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; color: #222; white-space: nowrap; }
 .wrap { max-width: 600px; margin: 0 auto; padding: 12px; width: 100%; }
 .profile-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; padding-bottom: 16px; }
-.cover { width: 100%; height: 160px; object-fit: cover; display: block; background: #FFD6E0; }
+.cover { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#FF8FAB,#FF5C8A); color: #fff; font-family: Georgia, serif; font-size: 22px; font-style: italic; }
 .avatar-wrap { margin-top: -55px; position: relative; }
-.avatar { width: 110px; height: 110px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; background: #eee; }
+.avatar { width: 110px; height: 110px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; background: #FFD6E0; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-size: 44px; font-weight: 800; color: #FF5C8A; }
 .change-photo { display: inline-block; margin-top: 8px; padding: 6px 12px; background: #f0f2f5; border: none; border-radius: 20px; font-weight: 700; font-size: 13px; cursor: pointer; }
 .profile-card h2 { font-size: 22px; margin-top: 6px; }
 .profile-card .sub { color: #65676b; font-size: 14px; word-break: break-all; }
@@ -48,19 +48,19 @@ body { background: #FFF8F9; color: #2B2B2B; padding-bottom: 70px; }
 </head>
 <body>
 <header class="header">
-<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
+<div class="logo" onclick="window.location.href='home.html'">Pair<span>book</span> 💍</div>
 <div style="flex:1;"></div>
 <button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
 <div class="top-menu" id="topMenu">
-<a href="index.html">Home</a>
+<a href="home.html">Home</a>
 <a href="profile.html">My Profile</a>
 <button onclick="doLogout()">Logout</button>
 </div>
 </header>
 <div class="wrap">
 <div class="profile-card">
-<img class="cover" id="coverImg" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" alt="Cover">
-<div class="avatar-wrap"><img class="avatar" id="avatarImg" src="https://via.placeholder.com/110" alt="Profile"></div>
+<div class="cover" id="coverImg">Pairbook 💍</div>
+<div class="avatar-wrap"><div class="avatar" id="avatarImg">P</div></div>
 <div><button class="change-photo" onclick="document.getElementById('avatarFile').click()">Change Profile Photo</button><input type="file" id="avatarFile" accept="image/*" style="display:none;" onchange="changeAvatar(this)"></div>
 <h2 id="userName">Pairbook User</h2>
 <p class="sub" id="userEmail"></p>
@@ -72,7 +72,7 @@ body { background: #FFF8F9; color: #2B2B2B; padding-bottom: 70px; }
 </div>
 <div class="actions">
 <button class="btn-edit" onclick="editProfile()">Edit Profile</button>
-<button class="btn-set" onclick="window.location.href='index.html'">Settings</button>
+<button class="btn-set" onclick="window.location.href='home.html'">Settings</button>
 <button class="btn-out" onclick="doLogout()">Logout</button>
 </div>
 </div>
@@ -80,10 +80,10 @@ body { background: #FFF8F9; color: #2B2B2B; padding-bottom: 70px; }
 <div class="box"><h3>My Timeline</h3><div id="myPosts"></div></div>
 </div>
 <div class="bottom-bar">
-<a href="index.html">🏠<span>Home</span></a>
+<a href="home.html">🏠<span>Home</span></a>
 <a href="followers.html">👥<span>Followers</span></a>
 <a href="create-post.html" class="center-btn">+</a>
-<a href="#">💬<span>Messages</span></a>
+<a href="messages.html">💬<span>Messages</span></a>
 <a href="profile.html" class="active">👤<span>Profile</span></a>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -91,17 +91,9 @@ body { background: #FFF8F9; color: #2B2B2B; padding-bottom: 70px; }
 <script>
 function toggleTopMenu(){ const m=document.getElementById("topMenu"); m.style.display=(m.style.display==="block"?"none":"block"); }
 async function doLogout(){ const sb=window.pbSupabase; if(sb) await sb.auth.signOut(); window.location.href="login.html"; }
-function editProfile(){ const name = prompt("Enter your name:", document.getElementById("userName").textContent); if(name) document.getElementById("userName").textContent = name; const about = prompt("Enter About:", document.getElementById("aboutText").textContent); if(about) document.getElementById("aboutText").textContent = about; }
-function changeAvatar(input){ if(!input.files || !input.files[0]) return; const r = new FileReader(); r.onload = function(e){ document.getElementById("avatarImg").src = e.target.result; }; r.readAsDataURL(input.files[0]); }
-function cleanContent(text){
-  if(!text) return { text: "", photo: "" };
-  let photo = "";
-  const m = text.match(/https?:\/\/[^\s|]+/);
-  if(m) photo = m[0];
-  // PhotoURL wala lamba link text se hata do - sirf tasveer dikhegi
-  let clean = text.replace(/\| PhotoURL:.*/gi, "").replace(/https?:\/\/[^\s|]+/gi, "").trim();
-  return { text: clean, photo: photo };
-}
+function editProfile(){ const name = prompt("Enter your name:", document.getElementById("userName").textContent); if(name){ document.getElementById("userName").textContent = name; document.getElementById("avatarImg").textContent = name.charAt(0).toUpperCase(); } const about = prompt("Enter About:", document.getElementById("aboutText").textContent); if(about) document.getElementById("aboutText").textContent = about; }
+function changeAvatar(input){ if(!input.files || !input.files[0]) return; const r = new FileReader(); r.onload = function(e){ const av = document.getElementById("avatarImg"); av.style.backgroundImage = "url("+e.target.result+")"; av.style.backgroundSize = "cover"; av.style.backgroundPosition = "center"; av.textContent = ""; }; r.readAsDataURL(input.files[0]); }
+function cleanContent(text){ if(!text) return { text: "", photo: "" }; let photo = ""; const m = text.match(/https?:\/\/[^\s|]+/); if(m) photo = m[0]; let clean = text.replace(/\| PhotoURL:.*/gi, "").replace(/https?:\/\/[^\s|]+/gi, "").trim(); return { text: clean, photo: photo }; }
 async function loadProfile(){
   const sb = window.pbSupabase;
   if(!sb) return;
@@ -109,14 +101,11 @@ async function loadProfile(){
   if(!u || !u.user){ window.location.href = "login.html"; return; }
   document.getElementById("userEmail").textContent = u.user.email || "";
   const metaName = u.user.user_metadata && u.user.user_metadata.full_name;
-  if(metaName) document.getElementById("userName").textContent = metaName;
+  if(metaName){ document.getElementById("userName").textContent = metaName; document.getElementById("avatarImg").textContent = metaName.charAt(0).toUpperCase(); }
   const { data: posts } = await sb.from("posts").select("*").eq("user_id", u.user.id).eq("is_deleted", false).order("created_at", { ascending: false });
   const box = document.getElementById("myPosts");
   if(!posts || posts.length === 0){ box.innerHTML = "<p style='color:#888;'>No posts yet.</p>"; return; }
-  box.innerHTML = posts.map(function(p){
-    const c = cleanContent(p.content || "");
-    return "<div class='post-card'><p>" + c.text.replace(/</g,"&lt;") + "</p>" + (c.photo ? "<img src='" + c.photo + "' alt='Post photo'>" : "") + "<br><small>" + new Date(p.created_at).toLocaleString() + "</small></div>";
-  }).join("");
+  box.innerHTML = posts.map(function(p){ const c = cleanContent(p.content || ""); return "<div class='post-card'><p>" + c.text.replace(/</g,"&lt;") + "</p>" + (c.photo ? "<img src='" + c.photo + "' alt='Post photo'>" : "") + "<br><small>" + new Date(p.created_at).toLocaleString() + "</small></div>"; }).join("");
 }
 loadProfile();
 </script>

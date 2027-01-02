@@ -1,45 +1,76 @@
-# PairBook
+# Pairbook 💍
 
-PairBook is a free global social platform where people discover profiles, connect, and build meaningful relationships.
+**Where Every Love Story Begins**
 
-No charges. No premium walls. Open for everyone, everywhere.
+Pairbook is a 100% Free platform to meet people, make friends, and find a life partner.
+Create your profile, share your story and photos, and connect with people who share your values.
+
+For every faith, every culture, every heart.
+
+---
+
+## Live Demo
+
+Open `index.html` in your browser - or deploy on GitHub Pages / Netlify / Vercel.
+
+---
+
+## Pages - Full Flow
+
+| Page | Who Sees It? | What Is It? |
+| --- | --- | --- |
+| `index.html` | Before Login - New Visitor | Landing Page - Hero + Couples Photos + Why Pairbook + About Us + Terms + Privacy Policy + Contact Us |
+| `login.html` | Before Login | Login / Create Account - Small clean card only |
+| `home.html` | After Login | Timeline / Feed - Hero + Create Post Box + Stories + Posts + Like / Dislike / Follow / Share + Search |
+| `create-post.html` | After Login | Create Post - For Self / For Relative + Photo Upload |
+| `profile.html` | After Login | My Profile - Cover + Avatar + Stats + About + My Timeline + Edit Profile + Logout |
+| `followers.html` | After Login | My Connections - Followers / Following Tabs |
+| `messages.html` | After Login | Messages - Chat List + Chat Box (Demo) |
+| `notifications.html` | After Login | Notifications - Likes / Follows / Welcome |
+| `activity.html` | After Login | Activity - All / Likes / My Posts |
+
+**Flow:**
+`index.html` (Landing) → `login.html` (Log In) → `home.html` (Timeline) → `create-post.html` / `profile.html` / `messages.html` / `followers.html` / `notifications.html` / `activity.html`
+
+---
 
 ## Features
 
-- For You Feed - Discover profiles based on likes and follows
-- Timeline - Every profile has its own timeline like Facebook
-- Like / Dislike - Like what you love, Dislike what you don't want to see again
-- Follow / Followers - Follow people to see their future posts
-- Self / Relative Post - Create a post for yourself or for a relative
-- Language Support - Change language from Settings, like Facebook
 - 100% Free - No hidden charges
+- Login / Signup with Supabase Auth
+- Create Post for Self or for Relative
+- Photo Upload with Supabase Storage
+- Profile with Cover, Avatar, About, Stats
+- Followers / Following Tabs
+- Messages (Demo Chat)
+- Notifications
+- Activity - All / Likes / My Posts
+- Search in Home Feed
+- Mobile Friendly - Pink Theme - No Side Scroll
+- About Us / Terms / Privacy Policy / Contact Us - On Landing Page Only
 
-## How It Works
+---
 
-1. Create your profile
-2. Create a post for yourself or for a relative
-3. Other users Like, Dislike or Follow your post
-4. When someone Likes your post, it appears in their followers' For You feed
-5. Discover new people through For You
+## Tech Used
 
-## Tech Stack
+- HTML + CSS + JavaScript
+- Supabase - Auth + Database + Storage
+- GitHub Pages for Hosting
 
-- Frontend: HTML, CSS, JavaScript
-- Hosting: Vercel
-- Code: GitHub
-- Database: Neon (PostgreSQL)
-- Backend: Render
+---
 
-## Project Structure
+## Supabase Setup
 
+### 1. Create Project
+Go to [supabase.com](https://supabase.com) - Create a new project.
 
+### 2. Create Table - `posts`
 
-## Status
-
-Phase 1 - Website UI in progress
-Phase 2 - Backend + Database coming soon
-Phase 3 - Play Store App coming soon
-
-## License
-
-All rights reserved - PairBook
+```sql
+create table if not exists public.posts (
+  id bigint generated always as identity primary key,
+  user_id uuid references auth.users(id) on delete cascade,
+  content text,
+  is_deleted boolean default false,
+  created_at timestamptz default now()
+);

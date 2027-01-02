@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="css/style.css">
 <style>
 :root { --pink: #FF8FAB; --pink-dark: #FF5C8A; --pink-light: #FFF0F3; }
-body { background: #FFF8F9; color: #2B2B2B; }
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden !important; width: 100%; }
+body { background: #FFF8F9; color: #2B2B2B; padding-bottom: 70px; }
 .header { background: var(--pink) !important; position: relative; padding: 10px 12px !important; display: flex; align-items: center; gap: 8px; }
 .header .logo { color: #fff !important; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 700; font-style: italic; letter-spacing: 0.5px; cursor: pointer; white-space: nowrap; }
 .header .logo span { color: #FFF2CC; font-style: normal; }
@@ -15,7 +17,7 @@ body { background: #FFF8F9; color: #2B2B2B; }
 .top-menu { display: none; position: absolute; top: 60px; right: 8px; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); z-index: 200; width: 170px; padding: 4px; }
 .top-menu button, .top-menu a { display: block; width: 100%; padding: 10px; border: none; background: none; text-align: left; cursor: pointer; font-weight: 600; font-size: 14px; text-decoration: none; color: #222; white-space: nowrap; }
 .top-menu button:hover, .top-menu a:hover { background: var(--pink-light); border-radius: 8px; }
-.create-box { background: #fff; max-width: 600px; margin: 20px auto; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.create-box { background: #fff; max-width: 600px; margin: 16px auto; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); width: calc(100% - 24px); }
 .create-box h2 { color: #3A2A2E; }
 .create-box label { display: block; font-weight: 600; margin: 14px 0 6px 0; }
 .create-box input, .create-box select, .create-box textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 15px; }
@@ -33,16 +35,15 @@ body { background: #FFF8F9; color: #2B2B2B; }
 .bottom-bar a.active { color: #fff; }
 .bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
 .bottom-bar .center-btn { background: #fff !important; color: var(--pink-dark) !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; box-shadow: none; margin-top: 0; font-weight: 800; }
-body { padding-bottom: 62px; }
 </style>
 </head>
 <body>
 <header class="header">
-<div class="logo" onclick="window.location.href='index.html'">Pair<span>book</span> 💍</div>
+<div class="logo" onclick="window.location.href='home.html'">Pair<span>book</span> 💍</div>
 <div style="flex:1;"></div>
 <button class="top-menu-btn" onclick="toggleTopMenu()">☰</button>
 <div class="top-menu" id="topMenu">
-<a href="index.html">Home</a>
+<a href="home.html">Home</a>
 <a href="profile.html">My Profile</a>
 <button onclick="doLogout()">Logout</button>
 </div>
@@ -82,16 +83,15 @@ body { padding-bottom: 62px; }
 <p id="photoName" style="font-size:13px; color:#65676b;"></p>
 </div>
 <button class="post-btn" onclick="publishPost()">Publish Post</button>
-<a href="index.html" class="back-link">Cancel</a>
+<a href="home.html" class="back-link">Cancel</a>
 </div>
 <div class="bottom-bar">
-<a href="index.html">🏠<span>Home</span></a>
+<a href="home.html">🏠<span>Home</span></a>
 <a href="followers.html">👥<span>Followers</span></a>
 <a href="create-post.html" class="center-btn">+</a>
-<a href="#">💬<span>Messages</span></a>
+<a href="messages.html">💬<span>Messages</span></a>
 <a href="profile.html">👤<span>Profile</span></a>
 </div>
-<footer class="footer"><div>Pairbook © 2026 • Privacy • Terms • Help • 100% Free</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 <script>
@@ -103,8 +103,13 @@ function selectType(type) {
   postType = type;
   document.getElementById("selfBtn").classList.remove("active");
   document.getElementById("relativeBtn").classList.remove("active");
-  if (type === "self") { document.getElementById("selfBtn").classList.add("active"); document.getElementById("relativeFields").style.display = "none"; }
-  else { document.getElementById("relativeBtn").classList.add("active"); document.getElementById("relativeFields").style.display = "block"; }
+  if (type === "self") {
+    document.getElementById("selfBtn").classList.add("active");
+    document.getElementById("relativeFields").style.display = "none";
+  } else {
+    document.getElementById("relativeBtn").classList.add("active");
+    document.getElementById("relativeFields").style.display = "block";
+  }
 }
 function previewPhoto(input){
   if(!input.files || !input.files[0]) return;
@@ -123,7 +128,8 @@ async function publishPost() {
   const fullName = document.getElementById("fullName").value.trim();
   const about = document.getElementById("about").value.trim();
   if (!fullName || !about) { msg.textContent = "Enter name and about"; msg.style.color = "red"; return; }
-  msg.textContent = "Uploading photo and publishing..."; msg.style.color = "green";
+  msg.textContent = "Uploading photo and publishing...";
+  msg.style.color = "green";
   let photoUrl = "";
   if (selectedFile) {
     const fileName = Date.now() + "_" + selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -138,7 +144,7 @@ async function publishPost() {
   const { error } = await sb.from("posts").insert({ user_id: userData.user.id, content: content, is_deleted: false });
   if (error) { msg.textContent = error.message; msg.style.color = "red"; return; }
   msg.textContent = "Post published successfully!";
-  setTimeout(function(){ window.location.href = "index.html"; }, 800);
+  setTimeout(function(){ window.location.href = "home.html"; }, 800);
 }
 </script>
 </body>

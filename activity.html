@@ -3,144 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PairBook - My Activity</title>
+<title>Pairbook - Activity</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-.activity-box {
-  max-width: 600px;
-  margin: 20px auto;
-  background: #fff;
-  border-radius: 10px;
-  padding: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-.tabs {
-  display: flex;
-  border-bottom: 1px solid #e4e6eb;
-  margin-bottom: 12px;
-}
-.tabs button {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  background: none;
-  font-weight: 700;
-  font-size: 15px;
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-}
-.tabs button.active {
-  color: #1877f2;
-  border-bottom: 3px solid #1877f2;
-}
-.activity-card {
-  display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #f0f2f5;
-  align-items: center;
-}
-.activity-card img {
-  width: 64px;
-  height: 64px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-.activity-card small { color: #65676b; display: block; margin-top: 2px; }
-.activity-card button {
-  margin-left: auto;
-  padding: 7px 12px;
-  border: none;
-  border-radius: 6px;
-  background: #f0f2f5;
-  font-weight: 700;
-  cursor: pointer;
-}
-.note {
-  background: #fff4d6;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 13px;
-  color: #6a4d00;
-  margin-bottom: 12px;
-}
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden !important; width: 100%; }
+body { background: #FFF8F9; padding-bottom: 70px; }
+.header { background: #FF8FAB !important; padding: 10px 12px !important; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 50; }
+.header .logo { color: #fff !important; font-family: Georgia, serif; font-size: 30px; font-weight: 700; font-style: italic; cursor: pointer; white-space: nowrap; }
+.header .logo span { color: #FFF2CC; font-style: normal; }
+.header h2 { color: #fff; font-size: 18px; }
+.wrap { max-width: 600px; margin: 0 auto; padding: 12px; width: 100%; }
+.tabs { display: flex; background: #fff; border-radius: 12px; padding: 4px; gap: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.tabs button { flex: 1; padding: 10px; border: none; background: none; border-radius: 9px; font-weight: 700; font-size: 14px; cursor: pointer; color: #555; }
+.tabs button.active { background: #FF5C8A; color: #fff; }
+.card { background: #fff; border-radius: 14px; padding: 14px; margin-top: 10px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.card .av { width: 46px; height: 46px; min-width: 46px; border-radius: 50%; background: #FFD6E0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.card b { font-size: 15px; }
+.card p { font-size: 14px; color: #555; line-height: 1.5; margin-top: 2px; word-break: break-word; overflow-wrap: anywhere; }
+.card small { color: #999; font-size: 12px; }
+.empty { text-align: center; color: #888; padding: 30px 10px; line-height: 1.6; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #FF8FAB !important; display: flex; justify-content: space-around; align-items: center; padding: 4px 0 3px 0 !important; height: 56px; z-index: 100; }
+.bottom-bar a { text-decoration: none; font-size: 20px; color: rgba(255,255,255,0.9); text-align: center; flex: 1; line-height: 1.1; }
+.bottom-bar a span { color: #fff; font-size: 10px !important; display: block; }
+.bottom-bar .center-btn { background: #fff !important; color: #FF5C8A !important; border-radius: 12px; width: 42px; height: 42px; line-height: 42px; font-size: 24px; font-weight: 800; }
 </style>
 </head>
 <body>
-
 <header class="header">
-  <div class="logo" onclick="window.location.href='index.html'">PairBook</div>
-  <div class="header-actions">
-    <button onclick="window.location.href='index.html'">Back to For You</button>
-  </div>
+<div class="logo" onclick="window.location.href='home.html'">Pair<span>book</span> 💍</div>
+<h2>Activity</h2>
 </header>
-
-<div class="activity-box">
-  <h2>My Activity</h2>
-  <p style="color:#65676b; font-size:14px; margin:4px 0 12px 0;">See what you liked and what you disliked</p>
-
-  <div class="tabs">
-    <button id="tabLiked" class="active" onclick="showActivity('liked')">❤️ Liked</button>
-    <button id="tabDisliked" onclick="showActivity('disliked')">👎 Disliked</button>
-  </div>
-
-  <!-- LIKED LIST -->
-  <div id="likedList">
-    <div class="activity-card">
-      <img src="https://via.placeholder.com/64" alt="Profile">
-      <div><strong>Sarah Ahmed</strong><small>24 • London • Liked 2 hours ago</small></div>
-      <button onclick="window.location.href='profile.html'">View</button>
-    </div>
-    <div class="activity-card">
-      <img src="https://via.placeholder.com/64" alt="Profile">
-      <div><strong>Fatima Noor</strong><small>27 • Dubai • Liked 1 day ago</small></div>
-      <button onclick="window.location.href='profile.html'">View</button>
-    </div>
-  </div>
-
-  <!-- DISLIKED LIST -->
-  <div id="dislikedList" style="display:none;">
-    <div class="note">Disliked profiles will not appear in your For You again.</div>
-    <div class="activity-card">
-      <img src="https://via.placeholder.com/64" alt="Profile">
-      <div><strong>John Doe</strong><small>30 • New York • Disliked 3 hours ago</small></div>
-      <button onclick="undoDislike(this)">Undo</button>
-    </div>
-    <div class="activity-card">
-      <img src="https://via.placeholder.com/64" alt="Profile">
-      <div><strong>Ali Test</strong><small>28 • Lahore • Disliked 1 day ago</small></div>
-      <button onclick="undoDislike(this)">Undo</button>
-    </div>
-  </div>
-
+<div class="wrap">
+<div class="tabs">
+<button id="tabAll" class="active" onclick="showTab('all')">All</button>
+<button id="tabLikes" onclick="showTab('likes')">Likes</button>
+<button id="tabPosts" onclick="showTab('posts')">My Posts</button>
 </div>
-
-<footer class="footer">
-  <div>PairBook © 2026 • 100% Free</div>
-</footer>
-
-<script src="js/main.js"></script>
-<script>
-function showActivity(type) {
-  document.getElementById("tabLiked").classList.remove("active");
-  document.getElementById("tabDisliked").classList.remove("active");
-  if (type === "liked") {
-    document.getElementById("tabLiked").classList.add("active");
-    document.getElementById("likedList").style.display = "block";
-    document.getElementById("dislikedList").style.display = "none";
-  } else {
-    document.getElementById("tabDisliked").classList.add("active");
-    document.getElementById("likedList").style.display = "none";
-    document.getElementById("dislikedList").style.display = "block";
-  }
-}
-function undoDislike(btn) {
-  const card = btn.closest(".activity-card");
-  card.style.opacity = "0.4";
-  btn.textContent = "Undone";
-}
-</script>
+<div id="list"></div>
+</div>
+<div class="bottom-bar">
+<a href="home.html">🏠<span>Home</span></a>
+<a href="followers.html">👥<span>Followers</span></a>
+<a href="create-post.html" class="center-btn">+</a>
+<a href="messages.html">💬<span>Messages</span></a>
+<a href="profile.html">👤<span>Profile</span></a>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
+<script>
+let myPosts = [];
+function esc(s){ return (s||"").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function cleanContent(text){
+  if(!text) return { text: "", photo: "" };
+  let photo = "";
+  const m = text.match(/https?:\/\/[^\s|]+/);
+  if(m) photo = m[0];
+  let clean = text.replace(/\| PhotoURL:.*/gi, "").replace(/https?:\/\/[^\s|]+/gi, "").trim();
+  return { text: clean, photo: photo };
+}
+function render(tab){
+  const list = document.getElementById("list");
+  if(tab === "likes"){
+    list.innerHTML = "<div class='card'><div class='av'>❤️</div><div><b>Likes</b><p>Likes will appear here when someone likes your post.</p><small>Coming from your posts</small></div></div>";
+    return;
+  }
+  if(tab === "posts"){
+    if(!myPosts.length){ list.innerHTML = "<p class='empty'>No posts yet.<br>Tap + below to create your first post.</p>"; return; }
+    list.innerHTML = myPosts.map(function(p){
+      const c = cleanContent(p.content || "");
+      return "<div class='card'><div class='av'>📝</div><div style='flex:1;'><b>You posted</b><p>"+esc(c.text)+"</p><small>"+new Date(p.created_at).toLocaleString()+"</small></div></div>";
+    }).join("");
+    return;
+  }
+  list.innerHTML = "<div class='card'><div class='av'>💍</div><div><b>Welcome to Pairbook</b><p>Your account is ready. Complete your profile to find your perfect pair.</p><small>Just now</small></div></div>" + (myPosts.length ? myPosts.map(function(p){ const c = cleanContent(p.content || ""); return "<div class='card'><div class='av'>📝</div><div style='flex:1;'><b>You posted</b><p>"+esc(c.text)+"</p><small>"+new Date(p.created_at).toLocaleString()+"</small></div></div>"; }).join("") : "");
+}
+function showTab(tab){
+  document.getElementById("tabAll").classList.remove("active");
+  document.getElementById("tabLikes").classList.remove("active");
+  document.getElementById("tabPosts").classList.remove("active");
+  if(tab === "all") document.getElementById("tabAll").classList.add("active");
+  if(tab === "likes") document.getElementById("tabLikes").classList.add("active");
+  if(tab === "posts") document.getElementById("tabPosts").classList.add("active");
+  render(tab);
+}
+async function loadActivity(){
+  const sb = window.pbSupabase;
+  if(!sb){ render("all"); return; }
+  const { data: u } = await sb.auth.getUser();
+  if(!u || !u.user){ window.location.href = "login.html"; return; }
+  const { data: posts } = await sb.from("posts").select("*").eq("user_id", u.user.id).eq("is_deleted", false).order("created_at", { ascending: false });
+  myPosts = posts || [];
+  render("all");
+}
+loadActivity();
+</script>
 </body>
 </html>
